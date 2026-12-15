@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roteiro de estudo em TI</title>
-<meta name="claude:search" content="Guia de estudo para quem quer entrar em TI: canais do YouTube, cursos gratuitos e certificações organizados por área de entrada, da mais fácil (suporte, QA, dados) à mais difícil (cloud, segurança), mais uma trilha full stack e um teste de afinidade de 10 perguntas. Compara curso técnico, tecnólogo e bacharelado, com opções gratuitas e formas de entrada como ENEM, SISU, ProUni e FIES. Inclui uma trilha de inteligência artificial para iniciantes, regras de uso de IA e um plano de seis meses até a primeira vaga. Visual de escada de carreira em preto, branco, cinza concreto e amarelo.">
+<meta name="claude:search" content="Guia em linguagem simples para quem quer entrar em TI sem experiência: teste de afinidade de 10 perguntas, canais e cursos gratuitos por área (suporte, testes, dados, sites, nuvem, segurança), trilha full stack, curso técnico e faculdade, trilha de IA e dicionário de termos. Visual de escada de carreira em preto, branco, cinza e amarelo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -89,6 +89,11 @@ ol.track .r{font-size:15px}ol.track .r a{margin-right:4px}
 .row em{font-style:normal;text-align:right}
 .qact{display:flex;gap:10px;flex-wrap:wrap}.qact a.pri{background:var(--y);color:var(--yi);border-color:#111;font-weight:700}
 @media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 3.4em}.row .b{grid-column:1/-1;grid-row:2}}
+#gq{font:inherit;font-size:16px;width:100%;max-width:520px;min-height:48px;padding:10px 14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:12px 0 4px}
+#gq:focus-visible{outline:3px solid var(--y);outline-offset:1px}
+.glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0 0}
+.glo div{background:var(--bg);padding:14px 16px}.glo dt{font-weight:700;font-size:17px}.glo dd{margin:2px 0 0;font-size:15.5px}
+.card .day{font-size:17px;margin:10px 0 6px}.card .day b{background:var(--y);color:var(--yi);padding:0 4px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:20px}
 .steps div{background:var(--bg);padding:18px}
 .steps b{display:block;font-size:26px;font-weight:500}
@@ -102,18 +107,18 @@ footer{border-top:1px solid var(--line)}
  <div class="in hero">
   <div>
    <h1>Roteiro de estudo para entrar em TI</h1>
-   <p class="lead">Comece pela base, escolha <b>uma</b> área de entrada fácil e use a IA como professora desde o primeiro dia. A escada mostra a ordem: da porta mais acessível até a que pede mais bagagem.</p>
+   <p class="lead">TI (tecnologia da informação) é o trabalho com computadores, sistemas e dados. Não precisa saber nada para começar: aprenda o básico, escolha <b>uma</b> área mais fácil para conseguir o primeiro emprego e use a inteligência artificial como professora. A escada mostra as áreas, da mais fácil de entrar até a que pede mais experiência.</p>
    <a class="cta" href="#teste"><span>Teste</span><b>Qual área combina com você?</b><small>10 perguntas rápidas, resultado em percentual por área</small></a>
-   <a class="cta" href="#fullstack"><span>Novo</span><b>Trilha full stack</b><small>8 etapas do navegador ao deploy, 4 stacks e trilhas gratuitas</small></a>
-   <p class="note">Lista montada de memória, sem pesquisa ao vivo. Confira se o canal ainda publica antes de investir tempo nele. Todo nome sublinhado é um link; onde eu não tinha certeza do endereço exato do canal, o link abre a busca do YouTube.</p>
+   <a class="cta" href="#fullstack"><span>Novo</span><b>Trilha full stack</b><small>Aprender a criar um sistema completo, da tela até ele estar no ar</small></a>
+   <p class="note">Encontrou uma palavra estranha? Veja o <a href="#dicionario">dicionário de TI</a>. Lista montada de memória, sem pesquisa ao vivo. Confira se o canal ainda publica antes de investir tempo nele. Todo nome sublinhado é um link; onde eu não tinha certeza do endereço exato do canal, o link abre a busca do YouTube.</p>
   </div>
-  <svg viewBox="0 0 720 440" role="img" aria-label="Escada de áreas de TI, da base até segurança, com a trilha de IA atravessando todos os degraus">
+  <svg viewBox="0 0 720 440" role="img" aria-label="Escada de áreas de TI, do básico até segurança, com a trilha de IA atravessando todos os degraus">
    <g id="stairs"></g>
   </svg>
  </div>
 </header>
 <nav class="band"><div class="in scroll">
- <a href="#teste" class="hl">Teste de afinidade</a><a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas de entrada</a><a href="#fullstack" class="hl">Trilha full stack</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#plano">Plano de 6 meses</a>
+ <a href="#teste" class="hl">Teste de afinidade</a><a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas para começar</a><a href="#fullstack" class="hl">Trilha full stack</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#dicionario">Dicionário</a><a href="#plano">Plano de 6 meses</a>
 </div></nav>
 
 <section class="band con" id="teste"><div class="in">
@@ -124,54 +129,62 @@ footer{border-top:1px solid var(--line)}
 
 <section class="band" id="base"><div class="in">
  <h2>A base vem antes de qualquer área</h2>
- <p class="lead">Lógica, um pouco de Python, Git, redes e Linux. Tudo gratuito.</p>
+ <p class="lead">Antes de escolher uma área, aprenda o básico: lógica (pensar passo a passo como o computador), um pouco de programação, como a internet funciona e como guardar seus trabalhos online. Tudo gratuito.</p>
  <div class="grid" id="baseList"></div>
 </div></section>
 
 <section class="band con" id="carreira"><div class="in">
- <h2>A primeira vaga pede projetos que você sabe explicar</h2>
- <p>GitHub com 3 a 5 projetos, LinkedIn ativo, currículo de uma página e uma ou duas certificações de entrada.</p>
+ <h2>A primeira vaga pede trabalhos que você sabe explicar</h2>
+ <p>O que as empresas olham: de 3 a 5 trabalhos práticos guardados no GitHub (um site onde você mostra o que fez, como um álbum), um perfil no LinkedIn atualizado, um currículo de uma página e um ou dois certificados de cursos reconhecidos. Estes canais falam sobre como conseguir o emprego:</p>
  <div class="grid" id="carList"></div>
 </div></section>
 
 <section class="band" id="areas"><div class="in">
- <h2>Suporte, QA e dados são as portas mais abertas</h2>
- <p class="lead">Ordenadas da entrada mais fácil para a mais exigente. Escolha uma e vá fundo nela.</p>
+ <h2>Suporte, testes e dados são as portas mais abertas</h2>
+ <p class="lead">Da área mais fácil de entrar para a que pede mais experiência. Não tente aprender tudo: escolha uma e vá fundo nela.</p>
  <div class="grid" id="areaList"></div>
 </div></section>
 
 <section class="band" id="fullstack" style="border-top:1px solid var(--line)"><div class="in">
- <div class="fshead"><h2>Full stack se constrói em camadas, do navegador ao deploy</h2><button type="button" id="copyFs">Copiar link da trilha</button></div>
- <p class="lead">Full stack é quem entrega uma aplicação inteira: tela, servidor, banco e publicação. Poucas vagas júnior pedem isso logo de cara; o normal é entrar como front-end ou back-end e ir completando as camadas. Siga as etapas na ordem e termine cada uma com um projeto no GitHub.</p>
+ <div class="fshead"><h2>Full stack: aprender a criar um sistema do começo ao fim</h2><button type="button" id="copyFs">Copiar link da trilha</button></div>
+ <p class="lead">Pense num aplicativo de delivery. Tem a parte que você vê (as telas, chamada de <b>front-end</b>), a parte que trabalha escondida (calcula o preço, registra o pedido, chamada de <b>back-end</b>) e o lugar onde as informações ficam guardadas (o <b>banco de dados</b>). Full stack é quem sabe fazer todas essas partes. Quase ninguém começa assim: o normal é entrar fazendo só uma parte e ir aprendendo as outras. Siga as etapas na ordem e termine cada uma com um trabalho prático.</p>
  <ol class="track" id="fsSteps"></ol>
- <h3 style="margin-top:36px">Escolha uma stack e fique nela até a primeira vaga</h3>
+ <h3 style="margin-top:36px">Escolha uma linguagem de programação e fique nela até a primeira vaga</h3>
+ <p>“Stack” é o conjunto de ferramentas que você usa. As quatro abaixo são as mais pedidas nas vagas; qualquer uma serve.</p>
  <div class="grid" id="fsStacks"></div>
  <h3 style="margin-top:36px">Trilhas completas para seguir</h3>
  <div class="grid" id="fsTrails"></div>
- <p class="tip">Projeto de portfólio que mostra full stack de verdade: um app com login, cadastro de dados (CRUD), banco relacional, testes, Docker e deploy num endereço público. Um bem feito vale mais que cinco tutoriais copiados.</p>
+ <p class="tip">Trabalho que mostra que você sabe de verdade: um sistema simples com tela de login, onde dá para cadastrar, ver, editar e apagar informações (por exemplo, uma lista de clientes), que fique no ar num endereço que qualquer pessoa consiga abrir. Um bem feito vale mais que cinco cópias de vídeo-aula.</p>
 </div></section>
 
 <section class="band con" id="formacao"><div class="in">
  <h2>Diploma ajuda, mas não precisa esperar por ele para trabalhar</h2>
- <p>Curso técnico e graduação rodam em paralelo com o estudo por conta própria. Muita gente consegue o primeiro estágio ou vaga júnior ainda no meio do curso. Para concursos, algumas vagas de TI e cargos de gestão, o diploma passa a pesar.</p>
+ <p>Dá para fazer curso técnico ou faculdade ao mesmo tempo que estuda pelos canais desta página. Muita gente consegue o primeiro estágio ou emprego de iniciante ainda no meio do curso. O diploma pesa mais em concursos públicos, em algumas empresas grandes e para cargos de chefia.</p>
  <div class="grid" id="eduList"></div>
  <h3 style="margin-top:32px">Como entrar e como pagar</h3>
  <div class="grid" id="accList"></div>
- <p class="tip">Antes de se matricular numa faculdade particular ou EAD, confira no e-MEC se o curso é reconhecido e qual é a nota dele. Curso EAD reconhecido vale o mesmo diploma do presencial.</p>
+ <p class="tip">Antes de se matricular numa faculdade particular ou a distância (EAD), confira no site e-MEC do governo se o curso é reconhecido e qual é a nota dele. Curso a distância reconhecido dá o mesmo diploma do presencial.</p>
 </div></section>
 
 <section class="band ai" id="ia"><div class="in">
  <h2>IA é a linha que atravessa todos os degraus</h2>
- <p class="lead">Primeiro entenda como funciona, depois aprenda a usar bem. Quem usa IA para aprender mais rápido se destaca; quem usa para não aprender é eliminado na entrevista.</p>
+ <p class="lead">IA (inteligência artificial) são ferramentas como ChatGPT, Claude e Gemini, que conversam e respondem como uma pessoa. Primeiro entenda como funcionam, depois aprenda a usar bem. Quem usa a IA para aprender mais rápido se destaca; quem usa para não precisar aprender é eliminado na entrevista.</p>
  <div class="grid" id="aiList"></div>
  <h3 style="margin-top:32px">Regras de ouro para quem está começando</h3>
  <ol class="rules" id="rules"></ol>
 </div></section>
 
+<section class="band con" id="dicionario"><div class="in">
+ <h2>Dicionário de TI sem complicação</h2>
+ <p>As palavras que mais aparecem nesta página e nas vagas, explicadas com exemplos do dia a dia.</p>
+ <input type="search" id="gq" placeholder="Procurar uma palavra, por exemplo: API" aria-label="Procurar no dicionário">
+ <dl class="glo" id="glo"></dl>
+</div></section>
+
 <section class="band" id="plano"><div class="in">
- <h2>Seis meses da lógica à primeira candidatura</h2>
+ <h2>Seis meses do zero até mandar currículos</h2>
  <div class="steps" id="steps"></div>
- <p class="tip">Prompt para usar como tutor: <i>“Sou iniciante em [tema]. Não me dê a resposta pronta: explique o conceito, me faça uma pergunta para ver se entendi e só depois revise o código que eu escrever.”</i></p>
+ <p class="tip">Mensagem pronta para colar na IA e usá-la como professora: <i>“Sou iniciante em [tema]. Não me dê a resposta pronta: explique o conceito, me faça uma pergunta para ver se entendi e só depois revise o que eu fizer.”</i></p>
 </div></section>
 
 <footer class="band"><div class="in note">Roteiro de estudo em TI · dezembro de 2026</div></footer>
@@ -231,47 +244,44 @@ const ln=t=>L[t]?`<a href="${esc(L[t])}" target="_blank" rel="noopener">${esc(t)
 const li=r=>`<li><b>${ln(r[0])}</b><span class="lang">${esc(r[1])}</span><br>${esc(r[2])}</li>`;
 
 const base=[
- {t:'Programar do zero',r:[['Curso em Vídeo (Gustavo Guanabara)','PT','Lógica, Python, HTML/CSS e Git. O melhor ponto de partida gratuito.'],['CS50 de Harvard','EN/PT','Fundamentos de computação com rigor; há versão legendada pela Fundação Estudar.']]},
- {t:'Redes, Linux e banco de dados',r:[['Bóson Treinamentos','PT','Redes, Linux, SQL e bancos de dados, muito didático.'],['Código Fonte TV','PT','Conceitos rápidos e o glossário de TI.']]},
- {t:'Cursos com certificado',r:[['Fundação Bradesco (Escola Virtual)','PT','Cursos gratuitos com certificado, bons para o currículo.'],['DIO','PT','Bootcamps gratuitos com projetos.'],['freeCodeCamp','EN','Trilha prática com certificados que viram portfólio.'],['The Odin Project','EN','Trilha full stack feita de projetos.']]}
-];
-document.getElementById('baseList').innerHTML=base.map(c=>`<div class="card"><h3>${esc(c.t)}</h3><ul class="res">${c.r.map(li).join('')}</ul></div>`).join('');
+ {t:'Aprender a programar do zero',r:[['Curso em Vídeo (Gustavo Guanabara)','PT','O melhor começo gratuito. Ensina lógica (pensar passo a passo como o computador), a linguagem Python e a criar páginas de internet.'],['CS50 de Harvard','EN/PT','Curso famoso da Universidade Harvard, gratuito e com legendas. Mais puxado, para quem quer entender a fundo.']]},
+ {t:'Entender computadores e internet',r:[['Bóson Treinamentos','PT','Explica com calma como funcionam redes (a internet e o Wi-Fi), o sistema Linux e bancos de dados.'],['Código Fonte TV','PT','Vídeos curtos que explicam termos de TI de um jeito simples.']]},
+ {t:'Cursos gratuitos com certificado',r:[['Fundação Bradesco (Escola Virtual)','PT','Cursos gratuitos com certificado para colocar no currículo.'],['DIO','PT','Cursos intensivos gratuitos com exercícios práticos.'],['freeCodeCamp','EN','Cursos práticos com certificado, em inglês.'],['The Odin Project','EN','Curso completo de criação de sites, todo feito com exercícios práticos, em inglês.']]}
+];document.getElementById('baseList').innerHTML=base.map(c=>`<div class="card"><h3>${esc(c.t)}</h3><ul class="res">${c.r.map(li).join('')}</ul></div>`).join('');
 
-const car=[['Lucas Montano','Mercado, salários e entrevistas'],['Attekita Dev','Rotina de dev júnior e primeiros empregos'],['Filipe Deschamps','Notícias e motivação para iniciantes'],['Fabio Akita','Carreira e fundamentos a fundo; vídeos longos e opinativos']];
+const car=[['Lucas Montano','Salários, entrevistas de emprego e como está o mercado'],['Attekita Dev','Como é o dia a dia de quem está no primeiro emprego em programação'],['Filipe Deschamps','Notícias de tecnologia e motivação para quem está começando'],['Fabio Akita','Conselhos de carreira mais profundos; vídeos longos e com opiniões fortes']];
 document.getElementById('carList').innerHTML=car.map(c=>`<div class="card"><h3>${ln(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('');
 
 const areas=[
- {n:'Suporte / Help desk',id:'area-sup',d:1,w:'A porta mais comum: pouca experiência prévia e muitas vagas.',r:[['Bóson Treinamentos','PT','Redes, Windows e Linux'],['Diolinux','PT','Linux no dia a dia'],['Professor Messer','EN','CompTIA A+ e Network+ completos e gratuitos'],['Google IT Support','Coursera','Certificado reconhecido'],['Cisco Networking Academy','PT/EN','Cursos gratuitos de redes']],c:'CompTIA A+ · Google IT Support'},
- {n:'QA / Testes de software',id:'area-qa',d:1,w:'Muitas vagas júnior; aproveita quem tem olhar analítico.',r:[['Júlio de Lima','PT','A principal referência brasileira em testes'],['QA Ninja (Fernando Papito)','PT','Automação com Cypress e Robot Framework']],c:'CTFL (BSTQB)'},
- {n:'Análise de dados / BI',id:'area-dad',d:2,w:'Combina com quem vem de áreas de negócio.',r:[['Hashtag Treinamentos','PT','Excel, Power BI, SQL e Python'],['Leonardo Karpinski','PT','Power BI'],['Alex The Analyst','EN','Trilha completa de analista com projetos']],c:'Google Data Analytics · Microsoft PL-300'},
- {n:'Desenvolvimento web (front-end)',id:'area-front',d:2,w:'Muita concorrência, mas é a área com mais conteúdo.',r:[['Rocketseat','PT','JavaScript e React, eventos gratuitos'],['Curso em Vídeo','PT','HTML, CSS e JavaScript'],['Kevin Powell','EN','CSS'],['Traversy Media','EN','Projetos práticos'],['Fireship','EN','Tecnologias em poucos minutos']],c:'Portfólio no GitHub vale mais que certificado'},
- {n:'Infra / Cloud / DevOps',id:'area-cloud',d:3,w:'Costuma ser o segundo passo, vindo do suporte.',r:[['LINUXtips (Jeferson Fernando)','PT','Linux, Docker e Kubernetes'],['Fabricio Veronez','PT','DevOps e cloud'],['TechWorld with Nana','EN','DevOps visual'],['AWS Skill Builder','PT/EN','Cursos oficiais gratuitos da AWS'],['Microsoft Learn','PT/EN','Cursos oficiais gratuitos de Azure']],c:'AWS Cloud Practitioner · AZ-900'},
- {n:'Segurança da informação',id:'area-sec',d:4,w:'Raramente é o primeiro emprego; a entrada é como SOC nível 1, depois de suporte ou redes.',r:[['Mente Binária (Fernando Mercês)','PT','Fundamentos sólidos'],['NetworkChuck','EN','Redes e segurança'],['John Hammond','EN','Análise e desafios práticos'],['TryHackMe','EN','Laboratórios para praticar']],c:'CompTIA Security+'}
-];
-const lbl=['','Entrada fácil','Entrada média','Segundo passo','Exige bagagem'];
-document.getElementById('areaList').innerHTML=areas.map(a=>`<div class="card" id="${a.id}"><h3>${esc(a.n)}</h3><div class="diff" aria-label="${lbl[a.d]}">${[1,2,3,4].map(i=>`<i class="${i<=a.d?'on':''}"></i>`).join('')}</div><div class="meta">${lbl[a.d]}</div><p style="margin-top:8px">${esc(a.w)}</p><ul class="res">${a.r.map(li).join('')}</ul><div class="cert">Certificação: <span>${esc(a.c)}</span></div></div>`).join('');
+ {n:'Suporte técnico',id:'area-sup',d:1,p:'ajuda as pessoas da empresa quando o computador, a impressora, a internet ou um sistema dá problema.',w:'É a porta de entrada mais comum: pede pouca experiência e tem muitas vagas.',r:[['Bóson Treinamentos','PT','Internet, redes, Windows e Linux explicados com calma'],['Diolinux','PT','Linux (um sistema como o Windows, muito usado em empresas)'],['Professor Messer','EN','Curso completo e gratuito para o certificado CompTIA A+'],['Google IT Support','Coursera','Curso do Google com certificado reconhecido'],['Cisco Networking Academy','PT/EN','Cursos gratuitos sobre redes e internet']],c:'CompTIA A+ · Google IT Support'},
+ {n:'Testes de software (QA)',id:'area-qa',d:1,p:'usa os sistemas e aplicativos antes de chegarem ao público, procurando erros para serem corrigidos.',w:'Muitas vagas para iniciantes; combina com quem é detalhista.',r:[['Júlio de Lima','PT','A principal referência brasileira em testes'],['QA Ninja (Fernando Papito)','PT','Como fazer o computador testar sozinho (automação de testes)']],c:'CTFL (BSTQB)'},
+ {n:'Análise de dados',id:'area-dad',d:2,p:'organiza números da empresa em planilhas e gráficos para ajudar a tomar decisões, como “qual produto vende mais”.',w:'Combina com quem já trabalha com vendas, finanças ou administração.',r:[['Hashtag Treinamentos','PT','Excel, Power BI (ferramenta de gráficos e painéis) e SQL (a língua para consultar dados)'],['Leonardo Karpinski','PT','Power BI do básico ao avançado'],['Alex The Analyst','EN','Caminho completo para virar analista de dados']],c:'Google Data Analytics · Microsoft PL-300'},
+ {n:'Criação de sites (front-end)',id:'area-front',d:2,p:'constrói as telas que as pessoas veem e clicam em sites e aplicativos.',w:'Muita gente concorrendo, mas é a área com mais conteúdo gratuito.',r:[['Rocketseat','PT','Criação de sites com JavaScript e React, eventos gratuitos'],['Curso em Vídeo','PT','HTML, CSS e JavaScript, as três linguagens de toda página'],['Kevin Powell','EN','CSS, a parte que deixa o site bonito'],['Traversy Media','EN','Projetos práticos do início ao fim'],['Fireship','EN','Tecnologias explicadas em poucos minutos']],c:'Os trabalhos no GitHub valem mais que certificado'},
+ {n:'Infraestrutura e nuvem',id:'area-cloud',d:3,p:'mantém no ar os computadores e serviços que fazem os sistemas funcionarem, muitas vezes alugados na “nuvem” (Amazon, Microsoft, Google).',w:'Costuma ser o segundo emprego, para quem começou no suporte.',r:[['LINUXtips (Jeferson Fernando)','PT','Linux e ferramentas de servidores, a referência no Brasil'],['Fabricio Veronez','PT','Nuvem e automação de servidores'],['TechWorld with Nana','EN','Os mesmos temas explicados com desenhos'],['AWS Skill Builder','PT/EN','Cursos gratuitos da nuvem da Amazon'],['Microsoft Learn','PT/EN','Cursos gratuitos da nuvem da Microsoft']],c:'AWS Cloud Practitioner · AZ-900'},
+ {n:'Segurança da informação',id:'area-sec',d:4,p:'protege a empresa contra golpes, vírus e invasões, e investiga quando algo acontece.',w:'Quase nunca é o primeiro emprego: normalmente a pessoa passa antes pelo suporte ou por redes.',r:[['Mente Binária (Fernando Mercês)','PT','O básico de segurança muito bem explicado'],['NetworkChuck','EN','Redes e segurança com bom humor'],['John Hammond','EN','Investigações e desafios práticos'],['TryHackMe','EN','Exercícios práticos de segurança, como um jogo']],c:'CompTIA Security+'}
+];const lbl=['','Mais fácil de entrar','Dificuldade média','Bom como segundo emprego','Pede experiência antes'];
+document.getElementById('areaList').innerHTML=areas.map(a=>`<div class="card" id="${a.id}"><h3>${esc(a.n)}</h3><p class="day"><b>No dia a dia</b>, você ${esc(a.p)}</p><div class="diff" aria-label="${lbl[a.d]}">${[1,2,3,4].map(i=>`<i class="${i<=a.d?'on':''}"></i>`).join('')}</div><div class="meta">${lbl[a.d]}</div><p style="margin-top:8px">${esc(a.w)}</p><ul class="res">${a.r.map(li).join('')}</ul><div class="cert">Certificado recomendado: <span>${esc(a.c)}</span></div></div>`).join('');
 
 const ai=[
- {t:'Entender como a IA funciona',r:[['Sandeco (Prof. Sandeco Macedo)','PT','IA e Python do zero'],['Asimov Academy','PT','Python aplicado a IA e automação'],['Didática Tech','PT','Machine learning com didática'],['3Blue1Brown, série de redes neurais','EN','Intuição visual de como as redes aprendem'],['Andrej Karpathy, Intro to LLMs','EN','A melhor explicação sobre modelos de linguagem'],['Elements of AI','PT/EN','Curso gratuito, sem exigir programação']]},
- {t:'Usar IA na prática',r:[['DeepLearning.AI short courses','EN','Prompt engineering, RAG e agentes em cursos curtos e gratuitos'],['Anthropic Academy','EN','Cursos oficiais sobre Claude e uso com API'],['Google AI Essentials','PT/EN','Introdução ao uso de IA no trabalho'],['Microsoft AI-900','PT/EN','Fundamentos de IA com certificação']]}
-];
-document.getElementById('aiList').innerHTML=ai.map(c=>`<div class="card"><h3>${esc(c.t)}</h3><ul class="res">${c.r.map(li).join('')}</ul></div>`).join('');
+ {t:'Entender como a IA funciona',r:[['Sandeco (Prof. Sandeco Macedo)','PT','Inteligência artificial explicada do zero'],['Asimov Academy','PT','Como usar programação e IA para automatizar tarefas'],['Didática Tech','PT','Como as máquinas aprendem, com boa didática'],['3Blue1Brown, série de redes neurais','EN','Animações que mostram como a IA aprende'],['Andrej Karpathy, Intro to LLMs','EN','A melhor explicação sobre como funcionam ChatGPT, Claude e parecidos'],['Elements of AI','PT/EN','Curso gratuito que não exige saber programar']]},
+ {t:'Usar a IA na prática',r:[['DeepLearning.AI short courses','EN','Cursos curtos e gratuitos sobre como pedir as coisas para a IA do jeito certo'],['Anthropic Academy','EN','Cursos oficiais sobre como usar o Claude'],['Google AI Essentials','PT/EN','Como usar IA no trabalho do dia a dia'],['Microsoft AI-900','PT/EN','O básico de IA, com certificado']]}
+];document.getElementById('aiList').innerHTML=ai.map(c=>`<div class="card"><h3>${esc(c.t)}</h3><ul class="res">${c.r.map(li).join('')}</ul></div>`).join('');
 
 const rules=[
- ['Professora, não muleta','Peça “me explique”, “me dê uma dica”, “revise meu código”. Evite só “faça para mim”.'],
+ ['Professora, não muleta','Peça “me explique”, “me dê uma dica”, “confira o que eu fiz”. Evite só “faça para mim”.'],
  ['Tente sozinho primeiro','Compare com a resposta da IA depois. É aí que o aprendizado acontece.'],
  ['Entenda cada linha','Na entrevista perguntam do seu projeto; “foi a IA que fez” elimina.'],
- ['Desconfie e valide','A IA erra com confiança. Teste e confira na documentação oficial.'],
+ ['Desconfie e confira','A IA erra com muita segurança. Teste e confira em fontes oficiais.'],
  ['Nada de segredos','Nunca cole senhas, chaves ou dados de empresa em ferramentas de IA.'],
- ['Agentes depois da base','Claude Code, Copilot e Cursor multiplicam o que você sabe. Base zero dá resultado perto de zero.'],
- ['Mostre no currículo','Um projeto com IA usada de forma consciente, com o README dizendo o que você fez e o que a IA fez.']
+ ['Ferramentas avançadas depois','Ferramentas que programam sozinhas (Claude Code, Copilot, Cursor) multiplicam o que você já sabe. Se você não sabe nada, o resultado é perto de zero.'],
+ ['Mostre no currículo','Um trabalho em que você usou IA com consciência, explicando o que você fez e o que a IA fez.']
 ];
 document.getElementById('rules').innerHTML=rules.map(r=>`<li><h3>${esc(r[0])}</h3><p>${esc(r[1])}</p></li>`).join('');
 
 const edu=[
- {n:'Curso técnico',a:2,t:'1,5 a 2 anos',q:'Quem está no ensino médio ou já terminou e quer chegar rápido ao mercado.',c:'Técnico em Informática, Informática para Internet, Desenvolvimento de Sistemas, Redes de Computadores.',g:[['Institutos Federais (IFs)','PT','Gratuitos, em todo o país; procure o IF do seu estado'],['ETECs (Centro Paula Souza, SP)','PT','Gratuitas, entrada por vestibulinho'],['SENAI','PT','Gratuito ou com bolsa em muitas unidades'],['SENAC','PT','Pago, com vagas gratuitas pelo PSG']]},
- {n:'Tecnólogo (graduação curta)',a:2.5,t:'2 a 3 anos',q:'Quem quer diploma de nível superior e foco prático, sem os 4 anos do bacharelado.',c:'Análise e Desenvolvimento de Sistemas (ADS), Redes de Computadores, Gestão da TI, Segurança da Informação, Ciência de Dados, Banco de Dados.',g:[['FATECs (SP)','PT','Gratuitas, entrada por vestibular próprio'],['Institutos Federais (IFs)','PT','Gratuitos, entrada pelo SISU ou processo próprio']]},
- {n:'Bacharelado',a:4.5,t:'4 a 5 anos',q:'Quem mira desenvolvimento avançado, dados e IA, pesquisa, mestrado ou concursos que pedem bacharelado.',c:'Ciência da Computação, Sistemas de Informação, Engenharia de Software, Engenharia da Computação.',g:[['Universidades públicas','PT','Gratuitas, entrada pelo ENEM via SISU ou vestibular próprio'],['UNIVESP (SP)','PT','Pública e EAD: Tecnologia da Informação, Ciência de Dados, Engenharia de Computação']]}
+ {n:'Curso técnico',a:2,t:'1,5 a 2 anos',q:'Quem está no ensino médio ou já terminou e quer chegar rápido ao mercado.',c:'Técnico em Informática, Informática para Internet, Desenvolvimento de Sistemas, Redes de Computadores.',g:[['Institutos Federais (IFs)','PT','Gratuitos, em todo o país; procure o IF do seu estado'],['ETECs (Centro Paula Souza, SP)','PT','Gratuitas, entrada por vestibulinho'],['SENAI','PT','Gratuito ou com bolsa em muitas unidades'],['SENAC','PT','Pago, mas com vagas gratuitas para quem tem baixa renda']]},
+ {n:'Tecnólogo (graduação curta)',a:2.5,t:'2 a 3 anos',q:'Quem quer diploma de faculdade com foco prático, em menos tempo que o bacharelado.',c:'Análise e Desenvolvimento de Sistemas (ADS), Redes de Computadores, Gestão da TI, Segurança da Informação, Ciência de Dados, Banco de Dados.',g:[['FATECs (SP)','PT','Gratuitas, entrada por vestibular próprio'],['Institutos Federais (IFs)','PT','Gratuitos, entrada pelo SISU ou processo próprio']]},
+ {n:'Bacharelado',a:4.5,t:'4 a 5 anos',q:'Quem quer ir mais fundo, trabalhar com IA ou pesquisa, fazer mestrado ou prestar concursos que exigem esse diploma.',c:'Ciência da Computação, Sistemas de Informação, Engenharia de Software, Engenharia da Computação.',g:[['Universidades públicas','PT','Gratuitas, entrada pelo ENEM via SISU ou vestibular próprio'],['UNIVESP (SP)','PT','Faculdade pública e a distância: Tecnologia da Informação, Ciência de Dados, Engenharia de Computação']]}
 ];
 Object.assign(L,{
  'ETECs (Centro Paula Souza, SP)':'https://www.vestibulinhoetec.com.br',
@@ -286,28 +296,26 @@ Object.assign(L,{
  'e-MEC':'https://emec.mec.gov.br'
 });
 document.getElementById('eduList').innerHTML=edu.map(e=>`<div class="card"><h3>${esc(e.n)}</h3><div class="dur" aria-hidden="true"><i style="width:${e.a/5*100}%"></i></div><div class="meta">${esc(e.t)}</div><dl><dt>Para quem</dt><dd>${esc(e.q)}</dd><dt>Cursos mais procurados</dt><dd>${esc(e.c)}</dd></dl><ul class="res">${e.g.map(li).join('')}</ul></div>`).join('');
-const acc=[['ENEM','Prova nacional','A nota abre as portas do SISU, ProUni e FIES.'],['SISU','Gratuito','Vagas em universidades e institutos públicos com a nota do ENEM.'],['ProUni','Bolsa','Bolsas de 50% ou 100% em faculdades particulares, por renda familiar.'],['FIES','Financiamento','Financiamento público da mensalidade em faculdades particulares.'],['e-MEC','Consulta','Confira se a faculdade e o curso são reconhecidos pelo MEC e qual a nota.']];
+const acc=[['ENEM','Prova nacional','Prova do governo; a nota serve para entrar na faculdade pelo SISU, ProUni e FIES.'],['SISU','Faculdade gratuita','Usa a nota do ENEM para dar vagas em faculdades públicas.'],['ProUni','Bolsa','Bolsas de 50% ou 100% em faculdades particulares, por renda familiar.'],['FIES','Financiamento','O governo paga a mensalidade e você devolve depois de formado.'],['e-MEC','Consulta','Confira se a faculdade e o curso são reconhecidos pelo MEC e qual a nota.']];
 document.getElementById('accList').innerHTML=acc.map(a=>`<div class="card"><h3>${ln(a[0])}</h3><div class="meta">${esc(a[1])}</div><p style="margin-top:8px">${esc(a[2])}</p></div>`).join('');
 
 const fs=[
- ['Front-end básico','HTML semântico, CSS (flexbox, grid, responsivo) e JavaScript moderno.',[['Curso em Vídeo','https://www.youtube.com/@CursoemVideo'],['Kevin Powell','https://www.youtube.com/@KevinPowell'],['MDN Web Docs','https://developer.mozilla.org/pt-BR/']]],
- ['Git e GitHub','Commits, branches, pull requests. Todo projeto daqui em diante vai para o GitHub.',[['Curso em Vídeo (Git)','https://www.youtube.com/@CursoemVideo'],['Pro Git (livro gratuito)','https://git-scm.com/book/pt-br/v2']]],
- ['Framework de front-end','React é o mais pedido nas vagas; aprenda componentes, estado e consumo de APIs.',[['Documentação do React','https://react.dev/learn'],['Rocketseat','https://www.youtube.com/@rocketseat']]],
- ['Back-end e APIs REST','Uma linguagem de servidor, rotas, HTTP, JSON e validação. Veja as stacks abaixo.',[['Full Stack Open','https://fullstackopen.com/pt/'],['roadmap.sh back-end','https://roadmap.sh/backend']]],
- ['Banco de dados','SQL de verdade (joins, índices) com PostgreSQL ou MySQL, e um ORM da sua stack.',[['Bóson Treinamentos','https://www.youtube.com/@bosontreinamentos'],['SQLBolt','https://sqlbolt.com']]],
- ['Autenticação e segurança','Login, senhas com hash, JWT ou sessão, CORS e o básico do OWASP Top 10.',[['OWASP Top 10','https://owasp.org/www-project-top-ten/']]],
- ['Testes','Testes unitários e de integração na sua stack; é o que separa júnior bom de júnior comum.',[['Júlio de Lima',yt('Júlio de Lima testes de software')]]],
- ['Docker e deploy','Containerizar a aplicação e publicar num serviço com plano gratuito.',[['LINUXtips','https://www.youtube.com/@LINUXtips'],['Documentação do Docker','https://docs.docker.com/get-started/']]]
-];
-document.getElementById('fsSteps').innerHTML=fs.map(f=>`<li><div><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div><div class="r">${f[2].map(r=>`<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join(' · ')}</div></li>`).join('');
+ ['Montar páginas (HTML, CSS e JavaScript)','As três linguagens de toda página de internet: HTML é o conteúdo, CSS é a aparência e JavaScript faz os botões funcionarem.',[['Curso em Vídeo','https://www.youtube.com/@CursoemVideo'],['Kevin Powell','https://www.youtube.com/@KevinPowell'],['MDN Web Docs','https://developer.mozilla.org/pt-BR/']]],
+ ['Guardar seu trabalho (Git e GitHub)','Git guarda cada versão do que você faz, como um “salvar” com histórico. O GitHub é o site onde você mostra seus trabalhos para as empresas.',[['Curso em Vídeo (Git)','https://www.youtube.com/@CursoemVideo'],['Pro Git (livro gratuito)','https://git-scm.com/book/pt-br/v2']]],
+ ['Telas mais completas (React)','React é uma ferramenta que acelera a criação de telas. É a mais pedida nas vagas.',[['Documentação do React','https://react.dev/learn'],['Rocketseat','https://www.youtube.com/@rocketseat']]],
+ ['A parte escondida (back-end e API)','O que roda por trás: recebe o pedido da tela, faz os cálculos e devolve a resposta. A “API” é o balcão onde a tela faz esses pedidos.',[['Full Stack Open','https://fullstackopen.com/pt/'],['roadmap.sh back-end','https://roadmap.sh/backend']]],
+ ['Guardar informações (banco de dados e SQL)','O banco de dados é uma planilha gigante e organizada; SQL é a língua para perguntar coisas a ela.',[['Bóson Treinamentos','https://www.youtube.com/@bosontreinamentos'],['SQLBolt','https://sqlbolt.com']]],
+ ['Login e segurança','Tela de login, senhas guardadas de forma segura e os erros de segurança mais comuns para evitar.',[['OWASP Top 10','https://owasp.org/www-project-top-ten/']]],
+ ['Testes','Escrever pequenos programas que conferem se o seu sistema funciona. Isso diferencia muito um iniciante.',[['Júlio de Lima',yt('Júlio de Lima testes de software')]]],
+ ['Colocar no ar (Docker e deploy)','Publicar o sistema num endereço da internet para qualquer pessoa usar. Docker é uma “caixa” que leva o sistema pronto para qualquer computador.',[['LINUXtips','https://www.youtube.com/@LINUXtips'],['Documentação do Docker','https://docs.docker.com/get-started/']]]
+];document.getElementById('fsSteps').innerHTML=fs.map(f=>`<li><div><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div><div class="r">${f[2].map(r=>`<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join(' · ')}</div></li>`).join('');
 
 const stacks=[
- {n:'JavaScript / TypeScript',w:'React no front e Node.js no back: uma linguagem só nas duas pontas. Muitas vagas em startups.',r:[['Rocketseat','PT','Node.js, React e TypeScript'],['Matheus Battisti (Hora de Codar)','PT','Cursos full stack em JavaScript'],['The Odin Project','EN','Trilha Full Stack JavaScript completa']]},
- {n:'Java + Spring Boot',w:'A stack mais pedida em bancos, varejo e grandes empresas no Brasil.',r:[['Michelli Brito','PT','Spring Boot do zero a APIs completas'],['DevSuperior (Nelio Alves)','PT','Java e Spring com projetos'],['Giuliana Bezerra','PT','Java, Spring e boas práticas']]},
- {n:'Python',w:'Django ou FastAPI no back. Ótima se você também se interessa por dados e IA.',r:[['Curso em Vídeo','PT','Python do zero'],['Documentação do FastAPI','PT','Tutorial oficial traduzido'],['Asimov Academy','PT','Python para web, dados e IA']]},
- {n:'C# / .NET',w:'Forte em empresas que usam Microsoft e Azure; bom mercado corporativo.',r:[['balta.io','PT','.NET e C# com cursos gratuitos'],['Microsoft Learn','PT/EN','Trilhas oficiais de C# e ASP.NET']]}
-];
-Object.assign(L,{
+ {n:'JavaScript',w:'A mesma linguagem serve para a tela e para a parte escondida. Muito usada em empresas novas (startups).',r:[['Rocketseat','PT','JavaScript, React e Node.js'],['Matheus Battisti (Hora de Codar)','PT','Cursos completos em JavaScript'],['The Odin Project','EN','Curso completo, todo prático']]},
+ {n:'Java',w:'A mais pedida em bancos, lojas grandes e empresas tradicionais no Brasil.',r:[['Michelli Brito','PT','Java com Spring, a ferramenta mais usada com ele'],['DevSuperior (Nelio Alves)','PT','Java com projetos práticos'],['Giuliana Bezerra','PT','Java e boas práticas']]},
+ {n:'Python',w:'Fácil de aprender. Ótima escolha se você também gosta de dados e inteligência artificial.',r:[['Curso em Vídeo','PT','Python do zero'],['Documentação do FastAPI','PT','Tutorial oficial em português'],['Asimov Academy','PT','Python para sites, dados e IA']]},
+ {n:'C#',w:'Linguagem da Microsoft, forte em empresas grandes que usam produtos Microsoft.',r:[['balta.io','PT','C# e .NET com cursos gratuitos'],['Microsoft Learn','PT/EN','Cursos oficiais e gratuitos da Microsoft']]}
+];Object.assign(L,{
  'Matheus Battisti (Hora de Codar)':yt('Matheus Battisti Hora de Codar'),
  'Michelli Brito':yt('Michelli Brito Spring Boot'),
  'DevSuperior (Nelio Alves)':yt('DevSuperior Nelio Alves'),
@@ -318,7 +326,7 @@ Object.assign(L,{
  'roadmap.sh full stack':'https://roadmap.sh/full-stack'
 });
 document.getElementById('fsStacks').innerHTML=stacks.map(c=>`<div class="card"><h3>${esc(c.n)}</h3><p style="margin-top:6px">${esc(c.w)}</p><ul class="res">${c.r.map(li).join('')}</ul></div>`).join('');
-const trails=[['Full Stack Open (Universidade de Helsinque)','PT/EN','Curso universitário gratuito: React, Node.js, MongoDB, testes, TypeScript e CI/CD. Tem tradução para português.'],['The Odin Project','EN','Trilhas Full Stack JavaScript ou Ruby on Rails, feitas de projetos do início ao fim.'],['freeCodeCamp','EN','Certificações gratuitas de front-end, back-end e bancos de dados.'],['roadmap.sh full stack','EN','Mapa visual do que estudar, na ordem, com links para cada tema.']];
+const trails=[['Full Stack Open (Universidade de Helsinque)','PT/EN','Curso de universidade, gratuito e traduzido para o português, que ensina todas as etapas acima.'],['The Odin Project','EN','Curso completo e gratuito, todo feito de exercícios práticos.'],['freeCodeCamp','EN','Cursos gratuitos com certificado para cada parte.'],['roadmap.sh full stack','EN','Um mapa que mostra o que estudar e em que ordem.']];
 document.getElementById('fsTrails').innerHTML=`<div class="card"><ul class="res" style="margin:0">${trails.map(li).join('')}</ul></div>`;
 
 {
@@ -331,23 +339,23 @@ document.getElementById('fsTrails').innerHTML=`<div class="card"><ul class="res"
 }
 
 {
-const AR={sup:['Suporte / Help desk','#area-sup','Comece pelo Professor Messer ou Google IT Support e mire na certificação CompTIA A+.'],
- qa:['QA / Testes','#area-qa','Assista ao Júlio de Lima e estude para a CTFL; depois aprenda automação com Cypress.'],
- dad:['Análise de dados','#area-dad','Excel e SQL primeiro, depois Power BI com a Hashtag Treinamentos e um projeto de painel.'],
- front:['Front-end','#area-front','HTML, CSS e JavaScript no Curso em Vídeo, depois React e um portfólio no GitHub.'],
- back:['Back-end / Full stack','#fullstack','Siga as 8 etapas da trilha full stack e escolha uma stack para ficar até a primeira vaga.'],
- cloud:['Cloud / DevOps','#area-cloud','Linux e redes primeiro (LINUXtips), depois AWS Cloud Practitioner ou AZ-900.'],
- sec:['Segurança','#area-sec','Base de redes e Linux, laboratórios no TryHackMe e entrada pelo suporte ou SOC nível 1.']};
+const AR={sup:['Suporte técnico','#area-sup','Comece pelo curso de suporte do Google ou pelo Professor Messer, e mire no certificado CompTIA A+.'],
+ qa:['Testes de software','#area-qa','Assista ao canal do Júlio de Lima e estude para o certificado CTFL, o mais pedido da área.'],
+ dad:['Análise de dados','#area-dad','Comece pelo Excel, depois aprenda Power BI (gráficos e painéis) com a Hashtag Treinamentos.'],
+ front:['Criação de sites','#area-front','Aprenda a montar páginas no Curso em Vídeo e publique seus primeiros sites no GitHub.'],
+ back:['Programação de sistemas','#fullstack','Siga as 8 etapas da trilha full stack e escolha uma linguagem para ficar até o primeiro emprego.'],
+ cloud:['Infraestrutura e nuvem','#area-cloud','Comece pelo suporte técnico para ganhar experiência e estude Linux com o LINUXtips.'],
+ sec:['Segurança da informação','#area-sec','Aprenda como funcionam redes e internet, pratique no TryHackMe e entre pelo suporte técnico.']};
 const Q=[
  ['Num trabalho em grupo, você normalmente…',[['Ajuda quem está com problema no computador ou no celular',{sup:2}],['Revisa tudo e encontra os erros antes de entregar',{qa:2}],['Organiza os números e monta a planilha',{dad:2}],['Cuida da apresentação e da parte visual',{front:2}]]],
  ['O que mais te dá satisfação?',[['Ver algo bonito funcionando na tela',{front:2}],['Resolver o problema de alguém e ouvir um obrigado',{sup:2}],['Descobrir uma resposta escondida nos dados',{dad:2}],['Montar a lógica de algo que funciona por trás',{back:2}]]],
- ['Um aplicativo trava no seu celular. Sua primeira reação é…',[['Tentar repetir o passo a passo para ver quando acontece',{qa:2}],['Reiniciar, limpar o cache e pesquisar a solução',{sup:2}],['Pensar se alguém pode estar explorando essa falha',{sec:2}],['Ficar curioso sobre qual servidor caiu e por quê',{cloud:2}]]],
- ['Qual atividade você mais curtia na escola ou fora dela?',[['Matemática e estatística',{dad:2}],['Artes, desenho e design',{front:2}],['Lógica, enigmas e quebra-cabeças',{back:2,sec:1}],['Montar PC, mexer em hardware e configurar rede',{sup:1,cloud:2}]]],
+ ['Um aplicativo trava no seu celular. Sua primeira reação é…',[['Tentar repetir o passo a passo para ver quando acontece',{qa:2}],['Reiniciar, apagar os dados do app e pesquisar a solução',{sup:2}],['Pensar se alguém pode estar explorando essa falha',{sec:2}],['Ficar curioso sobre o que quebrou do lado da empresa do app',{cloud:2}]]],
+ ['Qual atividade você mais curtia na escola ou fora dela?',[['Matemática e estatística',{dad:2}],['Artes, desenho e design',{front:2}],['Lógica, enigmas e quebra-cabeças',{back:2,sec:1}],['Montar computador e arrumar a internet de casa',{sup:1,cloud:2}]]],
  ['Como você lida com rotina?',[['Gosto de processos claros e repetíveis',{qa:2,sup:1}],['Gosto de imprevistos e de apagar incêndios',{cloud:2,sec:1}],['Prefiro projetos longos em que construo algo',{back:2,front:1}],['Gosto de investigações com começo, meio e fim',{dad:2,qa:1}]]],
- ['Qual dessas você faria num sábado por diversão?',[['Criar um site para o negócio de um amigo',{front:2,back:1}],['Montar um painel com os gastos do mês',{dad:2}],['Participar de um desafio de hacking (CTF)',{sec:2}],['Transformar um PC velho num servidor com Linux',{cloud:2,sup:1}]]],
+ ['Qual dessas você faria num sábado por diversão?',[['Criar um site para o negócio de um amigo',{front:2,back:1}],['Montar um painel com os gastos do mês',{dad:2}],['Resolver um desafio de achar falhas e senhas, como um jogo de detetive',{sec:2}],['Deixar um computador velho ligado guardando as fotos da família',{cloud:2,sup:1}]]],
  ['Sobre contato com pessoas no trabalho…',[['Gosto de atender e explicar com paciência',{sup:2}],['Prefiro falar com o time, pouco com cliente',{back:1,qa:2}],['Gosto de apresentar resultados para gestores',{dad:2}],['Prefiro trabalhar concentrado, mais sozinho',{sec:1,cloud:1,back:1}]]],
- ['Você é a pessoa que…',[['Percebe o detalhe que ninguém viu',{qa:2}],['Desconfia de link estranho e lê as permissões do app',{sec:2}],['Automatiza qualquer tarefa repetitiva',{cloud:1,back:2}],['Tem opinião sobre fonte e cor de qualquer site',{front:2}]]],
- ['Em quanto tempo você quer o primeiro emprego?',[['O quanto antes, preciso trabalhar',{sup:2,qa:1}],['Uns seis meses de estudo',{dad:1,front:1,qa:1}],['Até um ano, quero algo mais técnico',{back:1,cloud:1}],['Sem pressa, topo um caminho mais longo',{sec:2,back:1}]]],
+ ['Você é a pessoa que…',[['Percebe o detalhe que ninguém viu',{qa:2}],['Desconfia de link estranho e lê as permissões do app',{sec:2}],['Procura um jeito de não fazer a mesma tarefa chata duas vezes',{cloud:1,back:2}],['Tem opinião sobre fonte e cor de qualquer site',{front:2}]]],
+ ['Em quanto tempo você quer o primeiro emprego?',[['O quanto antes, preciso trabalhar',{sup:2,qa:1}],['Uns seis meses de estudo',{dad:1,front:1,qa:1}],['Até um ano, topo estudar algo mais difícil',{back:1,cloud:1}],['Sem pressa, topo um caminho mais longo',{sec:2,back:1}]]],
  ['Qual frase combina mais com você?',[['Quero que as coisas funcionem para todo mundo',{sup:1,cloud:2}],['Quero construir produtos que as pessoas usam',{front:1,back:2}],['Quero tomar decisões com base em evidências',{dad:2}],['Quero proteger pessoas e sistemas',{sec:2,qa:1}]]]
 ];
 const box=document.getElementById('quiz');const KEY='rti-quiz-v1';
@@ -379,11 +387,53 @@ box.addEventListener('click',e=>{
 render();
 }
 
-const steps=[['Mês 1–2','Lógica, Python e Git com o Curso em Vídeo; IA como tutora.'],['Mês 3–4','Uma área de entrada (suporte, QA ou dados) e sua certificação.'],['Mês 5–6','Três projetos no GitHub, LinkedIn em dia e candidaturas.'],['Em paralelo','Curso técnico ou graduação, se fizer sentido para você.'],['Depois','Primeira vaga e evolução para dev, cloud/DevOps ou segurança.']];
+{
+const G=[
+ ['TI','Tecnologia da informação: tudo que envolve computadores, sistemas, internet e dados numa empresa.'],
+ ['Lógica de programação','Pensar passo a passo, como numa receita de bolo, para o computador entender o que fazer.'],
+ ['Linguagem de programação','O “idioma” usado para dar ordens ao computador. Exemplos: Python, JavaScript, Java.'],
+ ['Python','Uma linguagem de programação fácil de aprender, muito usada com dados e IA.'],
+ ['HTML, CSS e JavaScript','As três linguagens de toda página da internet: conteúdo, aparência e funcionamento dos botões.'],
+ ['Front-end','A parte de um site ou app que você vê e clica.'],
+ ['Back-end','A parte que trabalha escondida: calcula, salva e responde. Como a cozinha de um restaurante.'],
+ ['Full stack','Quem sabe fazer o front-end e o back-end, ou seja, um sistema inteiro.'],
+ ['API','O “balcão” por onde um sistema faz pedidos a outro. Como o garçom que leva o pedido até a cozinha.'],
+ ['Banco de dados','Onde as informações ficam guardadas, como uma planilha gigante e organizada.'],
+ ['SQL','A língua usada para fazer perguntas ao banco de dados, por exemplo “quantos clientes temos em SP?”.'],
+ ['Git e GitHub','Git guarda o histórico de tudo que você fez; GitHub é o site onde seus trabalhos ficam visíveis.'],
+ ['Portfólio','Seus trabalhos práticos reunidos para mostrar às empresas, como o álbum de um fotógrafo.'],
+ ['Framework','Uma caixa de ferramentas pronta que acelera o trabalho. React é um exemplo.'],
+ ['Stack','O conjunto de ferramentas e linguagens que uma pessoa ou empresa usa.'],
+ ['Deploy','Colocar um sistema no ar, para as pessoas conseguirem usar pela internet.'],
+ ['Servidor','Um computador que fica sempre ligado oferecendo um serviço, como um site ou um e-mail.'],
+ ['Nuvem (cloud)','Computadores de empresas como Amazon, Microsoft e Google que você aluga pela internet.'],
+ ['Linux','Um sistema como o Windows, gratuito, usado na maioria dos servidores.'],
+ ['Redes','Como os computadores se conectam entre si e com a internet: cabos, Wi-Fi, roteador.'],
+ ['DevOps','Jeito de trabalhar que junta quem cria o sistema e quem o mantém no ar, com muita automação.'],
+ ['Docker','Uma “caixa” que leva o sistema com tudo que ele precisa, para rodar igual em qualquer computador.'],
+ ['QA','Garantia de qualidade: a área que testa os sistemas para achar erros antes do público.'],
+ ['Automação','Fazer o computador repetir uma tarefa sozinho, sem uma pessoa precisar fazer.'],
+ ['Power BI e BI','BI é transformar dados em gráficos para decidir melhor; Power BI é a ferramenta mais usada para isso.'],
+ ['SOC','Central de segurança: a equipe que vigia os sistemas da empresa e reage a ataques.'],
+ ['Help desk','Outro nome para o suporte técnico que atende os funcionários com problemas.'],
+ ['Júnior, pleno e sênior','Os níveis de experiência: iniciante, intermediário e experiente.'],
+ ['Certificação','Prova de uma empresa ou instituição que comprova o que você sabe, como CompTIA ou AWS.'],
+ ['Bootcamp','Curso intensivo e curto, com muitos exercícios práticos.'],
+ ['EAD','Ensino a distância: curso feito pela internet.'],
+ ['IA e LLM','IA é a inteligência artificial; LLM é o tipo de IA que conversa em texto, como ChatGPT e Claude.'],
+ ['Prompt','A mensagem ou pergunta que você escreve para a IA.']
+];
+const gl=document.getElementById('glo'),gq=document.getElementById('gq');
+const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const drawG=()=>{const q=norm(gq.value.trim());const f=G.filter(g=>!q||norm(g[0]+' '+g[1]).includes(q));gl.innerHTML=f.length?f.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join(''):'<div><dt>Nada encontrado</dt><dd>Tente outra palavra ou pergunte para a IA: “explique o que é … para quem não é da área”.</dd></div>'};
+gq.addEventListener('input',drawG);drawG();
+}
+
+const steps=[['Mês 1–2','O básico: lógica e um pouco de programação no Curso em Vídeo, com a IA como professora.'],['Mês 3–4','Escolher uma área (suporte, testes ou dados) e tirar o certificado dela.'],['Mês 5–6','Três trabalhos práticos no GitHub, LinkedIn atualizado e currículos enviados.'],['Em paralelo','Curso técnico ou graduação, se fizer sentido para você.'],['Depois','Primeiro emprego e crescer para programação, nuvem ou segurança.']];
 document.getElementById('steps').innerHTML=steps.map(s=>`<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
 
 /* escada */
-const st=['Base','Suporte','QA','Dados','Front-end','Full stack','Cloud/DevOps','Segurança'];
+const st=['Básico','Suporte','Testes','Dados','Sites','Full stack','Nuvem','Segurança'];
 const W=720,H=440,n=st.length,sw=W/n,sh=(H-110)/n;
 let g='';
 st.forEach((s,i)=>{
