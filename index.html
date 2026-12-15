@@ -63,6 +63,15 @@ ol.track li:nth-child(-n+3)::before{background:var(--y);color:var(--yi);text-ali
 ol.track h3{margin:0}ol.track p{margin:2px 0 0;color:var(--soft);font-size:15px}
 ol.track .r{font-size:15px}ol.track .r a{margin-right:4px}
 @media(max-width:700px){ol.track li{grid-template-columns:2.4em minmax(0,1fr)}ol.track .r{grid-column:2}}
+.cta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:center;text-decoration:none;background:var(--y);color:var(--yi);border:2px solid #111;padding:14px 18px;margin:18px 0 16px;max-width:520px}
+.cta span{grid-row:span 2;background:#111;color:var(--y);font-size:13px;font-weight:700;padding:4px 8px}
+.cta b{font-size:20px;line-height:1.2}.cta small{font-size:14px;color:#333}
+.cta:hover,.cta:focus-visible{background:#111;color:var(--y);outline:none}.cta:hover small,.cta:focus-visible small{color:#ddd}.cta:hover span,.cta:focus-visible span{background:var(--y);color:#111}
+.scroll a.hl{background:var(--y);color:var(--yi);border-color:#111;font-weight:700}
+.fshead{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-start;justify-content:space-between}
+.fshead h2{flex:1 1 320px}
+#copyFs{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;background:var(--y);color:var(--yi);border:2px solid #111;cursor:pointer}
+#copyFs:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:20px}
 .steps div{background:var(--bg);padding:18px}
 .steps b{display:block;font-size:26px;font-weight:500}
@@ -77,6 +86,7 @@ footer{border-top:1px solid var(--line)}
   <div>
    <h1>Roteiro de estudo para entrar em TI</h1>
    <p class="lead">Comece pela base, escolha <b>uma</b> área de entrada fácil e use a IA como professora desde o primeiro dia. A escada mostra a ordem: da porta mais acessível até a que pede mais bagagem.</p>
+   <a class="cta" href="#fullstack"><span>Novo</span><b>Trilha full stack</b><small>8 etapas do navegador ao deploy, 4 stacks e trilhas gratuitas</small></a>
    <p class="note">Lista montada de memória, sem pesquisa ao vivo. Confira se o canal ainda publica antes de investir tempo nele. Todo nome sublinhado é um link; onde eu não tinha certeza do endereço exato do canal, o link abre a busca do YouTube.</p>
   </div>
   <svg viewBox="0 0 720 440" role="img" aria-label="Escada de áreas de TI, da base até segurança, com a trilha de IA atravessando todos os degraus">
@@ -85,7 +95,7 @@ footer{border-top:1px solid var(--line)}
  </div>
 </header>
 <nav class="band"><div class="in scroll">
- <a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas de entrada</a><a href="#fullstack">Trilha full stack</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#plano">Plano de 6 meses</a>
+ <a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas de entrada</a><a href="#fullstack" class="hl">Trilha full stack</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#plano">Plano de 6 meses</a>
 </div></nav>
 
 <section class="band" id="base"><div class="in">
@@ -107,7 +117,7 @@ footer{border-top:1px solid var(--line)}
 </div></section>
 
 <section class="band" id="fullstack" style="border-top:1px solid var(--line)"><div class="in">
- <h2>Full stack se constrói em camadas, do navegador ao deploy</h2>
+ <div class="fshead"><h2>Full stack se constrói em camadas, do navegador ao deploy</h2><button type="button" id="copyFs">Copiar link da trilha</button></div>
  <p class="lead">Full stack é quem entrega uma aplicação inteira: tela, servidor, banco e publicação. Poucas vagas júnior pedem isso logo de cara; o normal é entrar como front-end ou back-end e ir completando as camadas. Siga as etapas na ordem e termine cada uma com um projeto no GitHub.</p>
  <ol class="track" id="fsSteps"></ol>
  <h3 style="margin-top:36px">Escolha uma stack e fique nela até a primeira vaga</h3>
@@ -286,6 +296,15 @@ Object.assign(L,{
 document.getElementById('fsStacks').innerHTML=stacks.map(c=>`<div class="card"><h3>${esc(c.n)}</h3><p style="margin-top:6px">${esc(c.w)}</p><ul class="res">${c.r.map(li).join('')}</ul></div>`).join('');
 const trails=[['Full Stack Open (Universidade de Helsinque)','PT/EN','Curso universitário gratuito: React, Node.js, MongoDB, testes, TypeScript e CI/CD. Tem tradução para português.'],['The Odin Project','EN','Trilhas Full Stack JavaScript ou Ruby on Rails, feitas de projetos do início ao fim.'],['freeCodeCamp','EN','Certificações gratuitas de front-end, back-end e bancos de dados.'],['roadmap.sh full stack','EN','Mapa visual do que estudar, na ordem, com links para cada tema.']];
 document.getElementById('fsTrails').innerHTML=`<div class="card"><ul class="res" style="margin:0">${trails.map(li).join('')}</ul></div>`;
+
+{
+ const b=document.getElementById('copyFs');
+ b.addEventListener('click',async()=>{
+  const u=location.href.split('#')[0]+'#fullstack';
+  try{await navigator.clipboard.writeText(u);b.textContent='Link copiado'}catch(e){b.textContent=u}
+  setTimeout(()=>{b.textContent='Copiar link da trilha'},2500);
+ });
+}
 
 const steps=[['Mês 1–2','Lógica, Python e Git com o Curso em Vídeo; IA como tutora.'],['Mês 3–4','Uma área de entrada (suporte, QA ou dados) e sua certificação.'],['Mês 5–6','Três projetos no GitHub, LinkedIn em dia e candidaturas.'],['Em paralelo','Curso técnico ou graduação, se fizer sentido para você.'],['Depois','Primeira vaga e evolução para dev, cloud/DevOps ou segurança.']];
 document.getElementById('steps').innerHTML=steps.map(s=>`<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
