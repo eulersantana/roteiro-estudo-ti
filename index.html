@@ -108,6 +108,16 @@ ol.track .r{font-size:15px}ol.track .r a{margin-right:4px}
 .pc .card:last-child h3{background:var(--ink);color:var(--bg);display:inline-block;padding:2px 8px}
 .pc .card:first-child h3{background:var(--y);color:var(--yi);display:inline-block;padding:2px 8px}
 ul.pl{margin:12px 0 0;padding-left:20px}ul.pl li{margin:8px 0}
+.cmp{display:grid;gap:2px;background:var(--line);border:2px solid var(--line);margin-top:18px}
+.cmp>div{background:var(--bg);padding:16px 18px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.6fr) minmax(0,.7fr);gap:10px 24px;align-items:center}
+.cmp h4{margin:0;font-size:17px}.cmp .src{font-size:13px;color:var(--soft)}
+.yr{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:15px;margin:3px 0}
+.yr .b{height:18px;background:var(--con)}.yr .b i{display:block;height:100%;background:#8a8a86}.yr.y26 .b i{background:var(--ink)}
+.yr .v{font-weight:700;white-space:nowrap}
+.chg{font-size:clamp(24px,3vw,32px);font-weight:500;line-height:1;text-align:right}
+.chg small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.chg.up{color:light-dark(#0a6b2f,#6fdc94)}.chg.dn{color:light-dark(#b3150b,#ff7b70)}.chg.eq{color:var(--ink)}
+@media(max-width:760px){.cmp>div{grid-template-columns:minmax(0,1fr) auto}.cmp>div>.bars{grid-column:1/-1;grid-row:2}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:20px}
 .steps div{background:var(--bg);padding:18px}
 .steps b{display:block;font-size:26px;font-weight:500}
@@ -156,13 +166,17 @@ footer{border-top:1px solid var(--line)}
   </div>
   <div class="kpis" id="kpis"></div>
  </div>
+ <h3 style="margin-top:36px">2025 x 2026: quem entra ganha mais, mas a contratação quase parou de crescer</h3>
+ <p>Em 2025 o setor cresceu forte e contratou muito. Em 2026 o salário de quem consegue entrar subiu, mas o número de novas vagas com carteira assinada despencou e os anúncios de emprego caíram. Resumo: <b>entrar ficou mais difícil, e quem entra está ganhando melhor.</b></p>
+ <div class="cmp" id="cmp"></div>
+ <p class="note">Os dados de 2026 vão até setembro ou novembro, conforme a fonte, e ainda podem ser revisados.</p>
  <div class="pc">
   <div class="card"><h3>O que joga a favor</h3><ul class="pl" id="pros"></ul></div>
   <div class="card"><h3>O que está mais difícil</h3><ul class="pl" id="cons"></ul></div>
  </div>
  <h3 style="margin-top:32px">Como passar pela porta estreita</h3>
  <div class="grid" id="dicas"></div>
- <p class="note" style="margin-top:16px">Pesquisa feita em dezembro de 2026. As fontes nem sempre concordam entre si; quando os números divergem, mostro a faixa. Fontes: <span id="fontes"></span>.</p>
+ <p class="note" style="margin-top:16px">Pesquisa feita em dezembro de 2026, comparando com 2025. As fontes nem sempre concordam entre si; quando os números divergem, mostro a faixa. Fontes: <span id="fontes"></span>.</p>
 </div></section>
 
 <section class="band con" id="teste"><div class="in">
@@ -532,7 +546,24 @@ const dic=[
  ['Constância vence pressa','Uma hora por dia durante um ano rende mais que uma semana de maratona.']
 ];
 document.getElementById('dicas').innerHTML=dic.map(d=>`<div class="card"><h3>${esc(d[0])}</h3><p style="margin-top:6px">${esc(d[1])}</p></div>`).join('');
-document.getElementById('fontes').innerHTML=['brc','brc33','vent','inv','sal','tera'].map(fl).join(' · ');
+Object.assign(F,{
+ cft25:['Pesquisa salarial Código Fonte TV 2025','https://pesquisa.codigofonte.com.br/2025'],
+ cft26:['Pesquisa Código Fonte TV 2026, via Casa do Dev','https://casado.dev/carreira/quanto-ganha-um-desenvolvedor-junior-no-brasil-2026'],
+ caged:['Análise de 7 anos do Novo CAGED (DEV Community)','https://dev.to/danielcamucatto/a-bolha-de-ti-estourou-olhei-7-anos-de-dados-do-caged-3a4'],
+ ant:['O Antagonista, analista de dados em 2025','https://oantagonista.com.br/ladooa/entretenimento/quanto-ganha-um-analista-de-dados-realisticamente-em-2025/'],
+ plural:['Plural, “o fim do sonho de TI?”','https://www.plural.jor.br/o-fim-do-sonho-de-ti-acabou-o-boom-de-vagas-e-salarios-do-setor/']
+});
+const cmp=[
+ {m:'Salário médio de programador iniciante',a:4154,b:5060,fmt:'r',c:'+22%',k:'up',n:'subiu',src:['cft25','cft26']},
+ {m:'Novas vagas com carteira assinada para programadores (contratações menos demissões, janeiro a setembro)',a:8762,b:1611,fmt:'n',c:'−82%',k:'dn',n:'menor em 7 anos',src:['caged']},
+ {m:'Anúncios de vagas de TI no Brasil: para cada 100 em junho de 2025, quantos em junho de 2026',a:100,b:61,fmt:'i',c:'−39%',k:'dn',n:'caíram',src:['cdd']},
+ {m:'Vagas de início de carreira no mundo: para cada 100 em 2025, quantas em 2026',a:100,b:89,fmt:'i',c:'−11%',k:'dn',n:'2º trimestre',src:['cdd']},
+ {m:'Salário de analista de dados iniciante',a:4000,b:4000,fmt:'f',fa:'R$ 3–5 mil',fb:'R$ 3–5 mil',c:'=',k:'eq',n:'estável',src:['ant','tera']}
+];
+const fmt=(x,v,which)=>x.fmt==='r'?br(v):x.fmt==='n'?v.toLocaleString('pt-BR'):x.fmt==='f'?(which?x.fb:x.fa):String(v);
+document.getElementById('cmp').innerHTML=cmp.map(x=>{const mx=Math.max(x.a,x.b);return `<div><div><h4>${esc(x.m)}</h4><div class="src">Fonte: ${x.src.map(fl).join(' · ')}</div></div><div class="bars"><div class="yr"><span>2025</span><div class="b"><i style="width:${x.a/mx*100}%"></i></div><span class="v">${esc(fmt(x,x.a,0))}</span></div><div class="yr y26"><span>2026</span><div class="b"><i style="width:${Math.max(x.b/mx*100,1)}%"></i></div><span class="v">${esc(fmt(x,x.b,1))}</span></div></div><div class="chg ${x.k}">${esc(x.c)}<small>${esc(x.n)}</small></div></div>`}).join('');
+
+document.getElementById('fontes').innerHTML=['brc','brc33','vent','inv','sal','tera','plural'].map(fl).join(' · ');
 }
 
 const steps=[['Mês 1–2','O básico: lógica e um pouco de programação no Curso em Vídeo, com a IA como professora.'],['Mês 3–4','Escolher uma área (suporte, testes ou dados) e tirar o certificado dela.'],['Mês 5–6','Três trabalhos práticos no GitHub, LinkedIn atualizado e currículos enviados.'],['Em paralelo','Curso técnico ou graduação, se fizer sentido para você.'],['Depois','Primeiro emprego e crescer para programação, nuvem ou segurança.']];
