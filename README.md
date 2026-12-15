@@ -4,4 +4,6 @@ Guia para quem quer conseguir a primeira vaga em TI: canais e cursos gratuitos o
 
 **Acesse:** https://eulersantana.github.io/roteiro-estudo-ti/
 
+Feito por **Euler Santana** · [LinkedIn](https://www.linkedin.com/in/eulersantana) · [GitHub](https://github.com/eulersantana)
+
 A lista foi montada com ajuda de IA. Canais mudam: se algum link quebrar ou você tiver sugestão, abra uma issue.

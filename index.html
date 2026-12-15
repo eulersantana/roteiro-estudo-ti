@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Euler Santana">
 <title>Roteiro de estudo em TI</title>
 <meta name="claude:search" content="Guia em linguagem simples para quem quer entrar em TI sem experiência: teste de afinidade de 10 perguntas, canais e cursos gratuitos por área (suporte, testes, dados, sites, nuvem, segurança), trilha full stack, curso técnico e faculdade, trilha de IA e dicionário de termos. Visual de escada de carreira em preto, branco, cinza e amarelo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +101,14 @@ ol.track .r{font-size:15px}ol.track .r a{margin-right:4px}
 .steps div:last-child{background:var(--ink);color:var(--bg)}
 .tip{border-left:6px solid var(--y);padding:4px 0 4px 14px;margin-top:20px;max-width:70ch}
 footer{border-top:1px solid var(--line)}
+.by{font-size:16px;margin:-4px 0 14px}.by a{font-weight:700}
+.auth{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px 40px;align-items:center}
+.auth .note{grid-column:1/-1;margin:0}
+.alinks{display:flex;flex-wrap:wrap;gap:8px}
+.alinks a{text-decoration:none;font-weight:700;min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border:2px solid var(--line)}
+.alinks a:first-child{background:var(--y);color:var(--yi);border-color:#111}
+.alinks a:hover,.alinks a:focus-visible{background:var(--ink);color:var(--bg);outline:none}
+@media(max-width:700px){.auth{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -107,6 +116,7 @@ footer{border-top:1px solid var(--line)}
  <div class="in hero">
   <div>
    <h1>Roteiro de estudo para entrar em TI</h1>
+   <p class="by">Por <b>Euler Santana</b> · <a href="https://www.linkedin.com/in/eulersantana" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/eulersantana" target="_blank" rel="noopener">GitHub</a></p>
    <p class="lead">TI (tecnologia da informação) é o trabalho com computadores, sistemas e dados. Não precisa saber nada para começar: aprenda o básico, escolha <b>uma</b> área mais fácil para conseguir o primeiro emprego e use a inteligência artificial como professora. A escada mostra as áreas, da mais fácil de entrar até a que pede mais experiência.</p>
    <a class="cta" href="#teste"><span>Teste</span><b>Qual área combina com você?</b><small>10 perguntas rápidas, resultado em percentual por área</small></a>
    <a class="cta" href="#fullstack"><span>Novo</span><b>Trilha full stack</b><small>Aprender a criar um sistema completo, da tela até ele estar no ar</small></a>
@@ -187,7 +197,11 @@ footer{border-top:1px solid var(--line)}
  <p class="tip">Mensagem pronta para colar na IA e usá-la como professora: <i>“Sou iniciante em [tema]. Não me dê a resposta pronta: explique o conceito, me faça uma pergunta para ver se entendi e só depois revise o que eu fizer.”</i></p>
 </div></section>
 
-<footer class="band"><div class="in note">Roteiro de estudo em TI · dezembro de 2026</div></footer>
+<footer class="band"><div class="in auth">
+ <div><h3>Quem fez esta página</h3><p><b>Euler Santana</b> montou este roteiro para ajudar quem quer entrar em TI. Sugestões, correções e links quebrados são bem-vindos: me chame no LinkedIn ou abra uma issue no GitHub.</p></div>
+ <div class="alinks"><a href="https://www.linkedin.com/in/eulersantana" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/eulersantana" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/eulersantana/roteiro-estudo-ti" target="_blank" rel="noopener">Código desta página</a></div>
+ <p class="note">Roteiro de estudo em TI · dezembro de 2026</p>
+</div></footer>
 
 <script>
 {
