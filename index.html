@@ -95,6 +95,19 @@ ol.track .r{font-size:15px}ol.track .r a{margin-right:4px}
 .glo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin:16px 0 0}
 .glo div{background:var(--bg);padding:14px 16px}.glo dt{font-weight:700;font-size:17px}.glo dd{margin:2px 0 0;font-size:15.5px}
 .card .day{font-size:17px;margin:10px 0 6px}.card .day b{background:var(--y);color:var(--yi);padding:0 4px}
+.vale{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;margin-top:24px;align-items:start}
+@media(max-width:860px){.vale{grid-template-columns:minmax(0,1fr)}}
+.sal{display:grid;gap:14px;margin:14px 0 10px}
+.srow .t{display:flex;justify-content:space-between;gap:10px;font-size:15px}.srow .t b{font-size:20px}
+.srow .bar{height:26px;background:var(--con);margin-top:4px;position:relative}.srow .bar i{display:block;height:100%;background:var(--ink)}
+.srow .bar i.lo{position:absolute;left:0;top:0;background:var(--y);outline:2px solid #111;outline-offset:-2px}
+.srow small{font-size:13px;color:var(--soft)}
+.kpis{display:grid;gap:2px;background:var(--line);border:2px solid var(--line)}
+.kpis div{background:var(--bg);padding:14px 16px}.kpis b{display:block;font-size:clamp(28px,3.4vw,38px);font-weight:500;line-height:1.05}.kpis span{font-size:15px}.kpis small{display:block;font-size:13px;color:var(--soft);margin-top:4px}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:28px}
+.pc .card:last-child h3{background:var(--ink);color:var(--bg);display:inline-block;padding:2px 8px}
+.pc .card:first-child h3{background:var(--y);color:var(--yi);display:inline-block;padding:2px 8px}
+ul.pl{margin:12px 0 0;padding-left:20px}ul.pl li{margin:8px 0}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:20px}
 .steps div{background:var(--bg);padding:18px}
 .steps b{display:block;font-size:26px;font-weight:500}
@@ -118,6 +131,7 @@ footer{border-top:1px solid var(--line)}
    <h1>Roteiro de estudo para entrar em TI</h1>
    <p class="by">Por <b>Euler Santana</b> · <a href="https://www.linkedin.com/in/eulersantana" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/eulersantana" target="_blank" rel="noopener">GitHub</a></p>
    <p class="lead">TI (tecnologia da informação) é o trabalho com computadores, sistemas e dados. Não precisa saber nada para começar: aprenda o básico, escolha <b>uma</b> área mais fácil para conseguir o primeiro emprego e use a inteligência artificial como professora. A escada mostra as áreas, da mais fácil de entrar até a que pede mais experiência.</p>
+   <p class="by" style="margin-top:0"><a href="#vale">Vale a pena entrar em TI hoje? Veja salários e dificuldades →</a></p>
    <a class="cta" href="#teste"><span>Teste</span><b>Qual área combina com você?</b><small>10 perguntas rápidas, resultado em percentual por área</small></a>
    <a class="cta" href="#fullstack"><span>Novo</span><b>Trilha full stack</b><small>Aprender a criar um sistema completo, da tela até ele estar no ar</small></a>
    <p class="note">Encontrou uma palavra estranha? Veja o <a href="#dicionario">dicionário de TI</a>. Lista montada de memória, sem pesquisa ao vivo. Confira se o canal ainda publica antes de investir tempo nele. Todo nome sublinhado é um link; onde eu não tinha certeza do endereço exato do canal, o link abre a busca do YouTube.</p>
@@ -128,8 +142,28 @@ footer{border-top:1px solid var(--line)}
  </div>
 </header>
 <nav class="band"><div class="in scroll">
- <a href="#teste" class="hl">Teste de afinidade</a><a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas para começar</a><a href="#fullstack" class="hl">Trilha full stack</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#dicionario">Dicionário</a><a href="#plano">Plano de 6 meses</a>
+ <a href="#vale">Vale a pena?</a><a href="#teste" class="hl">Teste de afinidade</a><a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas para começar</a><a href="#fullstack" class="hl">Trilha full stack</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#dicionario">Dicionário</a><a href="#plano">Plano de 6 meses</a>
 </div></nav>
+
+<section class="band" id="vale"><div class="in">
+ <h2>Vale a pena entrar em TI? Sim, mas a porta de entrada está mais estreita</h2>
+ <p class="lead">Ainda faltam profissionais e os salários de iniciante ficam acima da média de muitas áreas. Ao mesmo tempo, as vagas para quem não tem experiência diminuíram e a inteligência artificial está mudando o trabalho do iniciante. Vale para quem topa estudar de 6 meses a 1 ano com constância e montar trabalhos práticos; não vale como “dinheiro rápido”.</p>
+ <div class="vale">
+  <div>
+   <h3>Quanto ganha quem está começando (por mês, carteira assinada)</h3>
+   <div class="sal" id="sal"></div>
+   <p class="note">Valores aproximados; variam muito por cidade, empresa e tipo de contrato. Fontes ao lado de cada barra.</p>
+  </div>
+  <div class="kpis" id="kpis"></div>
+ </div>
+ <div class="pc">
+  <div class="card"><h3>O que joga a favor</h3><ul class="pl" id="pros"></ul></div>
+  <div class="card"><h3>O que está mais difícil</h3><ul class="pl" id="cons"></ul></div>
+ </div>
+ <h3 style="margin-top:32px">Como passar pela porta estreita</h3>
+ <div class="grid" id="dicas"></div>
+ <p class="note" style="margin-top:16px">Pesquisa feita em dezembro de 2026. As fontes nem sempre concordam entre si; quando os números divergem, mostro a faixa. Fontes: <span id="fontes"></span>.</p>
+</div></section>
 
 <section class="band con" id="teste"><div class="in">
  <h2>Descubra com qual área você tem mais afinidade</h2>
@@ -441,6 +475,64 @@ const gl=document.getElementById('glo'),gq=document.getElementById('gq');
 const norm=t=>t.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const drawG=()=>{const q=norm(gq.value.trim());const f=G.filter(g=>!q||norm(g[0]+' '+g[1]).includes(q));gl.innerHTML=f.length?f.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join(''):'<div><dt>Nada encontrado</dt><dd>Tente outra palavra ou pergunte para a IA: “explique o que é … para quem não é da área”.</dd></div>'};
 gq.addEventListener('input',drawG);drawG();
+}
+
+{
+const F={
+ cft:['Pesquisa salarial Código Fonte TV 2026','https://www.youtube.com/@codigofontetv'],
+ sal:['Salario.com.br, dados do CAGED','https://www.salario.com.br/profissao/analista-de-suporte-tecnico-cbo-212420/'],
+ gd:['Glassdoor, via Mate Academy','https://mate.academy/pt-br/answers/analista-de-dados/data-analyst-junior-salary-br'],
+ tera:['Tera','https://somostera.com/blog/salario-de-analista-de-dados'],
+ brc:['Brasscom, relatório 2025','https://www.mobiletime.com.br/noticias/27/02/2025/tic-relatorio-brasscom/'],
+ brc33:['Brasscom, projeção de empregos','https://www.datacenterdynamics.com/br/not%C3%ADcias/relat%C3%B3rio-da-brasscom-projeta-33-mil-novas-vagas-clt-no-setor-de-tic-no-brasil-at%C3%A9-2026/'],
+ regua:['Startupi, “régua de entrada”','https://startupi.com.br/regua-de-entrada-sobe-mercado-de-ti-limita-jovens/'],
+ inv:['InvGate, mercado de TI 2026','https://blog.invgate.com/pt/mercado-para-ti'],
+ tela:['Portal Tela, vagas de início de carreira','https://www.portaltela.com/noticias/economia/2026/04/10/vagas-de-inicio-de-carreira-em-ia-enfrentam-risco-de-extincao/'],
+ cdd:['Casa do Dev, vale a pena ser dev em 2026','https://casado.dev/carreira/vale-a-pena-ser-dev-2026'],
+ vent:['Brasscom e Fundação Telefônica Vivo, vagas de entrada','https://www.fundacaotelefonicavivo.org.br/wp-content/uploads/pdfs/Prospeccao_de_vagas_de_entrada_TIC.pdf']
+};
+const fl=k=>`<a href="${esc(F[k][1])}" target="_blank" rel="noopener">${esc(F[k][0])}</a>`;
+const MAX=7500;
+const sal=[
+ ['Suporte técnico',2592,4120,'de R$ 2.592 (piso) a R$ 4.120 (média de todos os níveis)','sal'],
+ ['Análise de dados, iniciante',3000,5000,'de R$ 3 mil a R$ 5 mil; o Glassdoor aponta média perto de R$ 5 mil','gd'],
+ ['Programação, iniciante',0,5060,'média nacional de R$ 5.060 entre 17 mil programadores ouvidos','cft']
+];
+const br=n=>'R$ '+n.toLocaleString('pt-BR');
+document.getElementById('sal').innerHTML=sal.map(x=>`<div class="srow"><div class="t"><span>${esc(x[0])}</span><b>${br(x[2])}</b></div><div class="bar" role="img" aria-label="${esc(x[3])}"><i style="width:${x[2]/MAX*100}%"></i>${x[1]?`<i class="lo" style="width:${x[1]/MAX*100}%"></i>`:''}</div><small>${esc(x[3])} · ${fl(x[4])}</small></div>`).join('');
+const kp=[
+ ['30%','faltam profissionais: o mercado pediu 665 mil pessoas entre 2019 e 2024 e o país formou cerca de 464 mil','brc'],
+ ['15–25%','das vagas de TI são para iniciantes, conforme a pesquisa; o resto pede experiência','regua'],
+ ['−11%','nas vagas de início de carreira no mundo no 2º trimestre de 2026, segundo a consultoria Bain','cdd'],
+ ['60%','dos presidentes de empresas no Brasil esperam precisar de menos iniciantes nos próximos 3 anos, segundo a PwC','tela']
+];
+document.getElementById('kpis').innerHTML=kp.map(k=>`<div><b>${esc(k[0])}</b><span>${esc(k[1])}</span><small>Fonte: ${fl(k[2])}</small></div>`).join('');
+const pros=[
+ 'Ainda faltam profissionais qualificados no país, principalmente em segurança e programação de sistemas.',
+ 'Salário de iniciante costuma ficar entre R$ 3 mil e R$ 5 mil, e cresce rápido com 2 ou 3 anos de experiência.',
+ 'Dá para começar sem faculdade, com cursos gratuitos e trabalhos práticos.',
+ 'Muitas vagas permitem trabalho remoto ou híbrido.',
+ 'Quem sabe usar inteligência artificial está em alta: a procura por vagas com IA cresceu cerca de 60% no mundo em 2026 (Bain).'
+];
+const cons=[
+ 'Poucas vagas são para quem não tem experiência, e muitas “vagas de iniciante” pedem 1 ou 2 anos de prática.',
+ 'A IA já faz parte das tarefas simples que antes eram do iniciante; as empresas esperam mais logo no começo.',
+ 'A concorrência é grande: cursos rápidos colocaram muita gente disputando as mesmas vagas.',
+ 'Suporte básico e criação de sites para iniciante estão entre as áreas com menos vagas novas; segurança e nuvem estão crescendo.',
+ 'Leva tempo: conte com 6 meses a 1 ano de estudo constante antes do primeiro emprego.'
+];
+document.getElementById('pros').innerHTML=pros.map(x=>`<li>${esc(x)}</li>`).join('');
+document.getElementById('cons').innerHTML=cons.map(x=>`<li>${esc(x)}</li>`).join('');
+const dic=[
+ ['Mostre, não só diga','Trabalhos práticos no GitHub contam como experiência. Três bem feitos valem mais que dez certificados.'],
+ ['Entre por uma porta lateral','Estágio, suporte técnico, vaga de testes ou migrar de dentro da empresa onde você já trabalha. Muita gente entra em TI pela área em que já está.'],
+ ['Aprenda a usar IA de verdade','É a habilidade que mais cresce nas vagas. Mostre na entrevista como a IA te ajuda, sem esconder que você entende o que fez.'],
+ ['Use o que você já sabe','Quem vem de vendas, saúde, finanças ou logística tem vantagem em vagas dessas áreas. Junte as duas coisas.'],
+ ['Rede de contatos','Muitas vagas de iniciante são preenchidas por indicação. Participe de comunidades, eventos gratuitos e grupos de estudo.'],
+ ['Constância vence pressa','Uma hora por dia durante um ano rende mais que uma semana de maratona.']
+];
+document.getElementById('dicas').innerHTML=dic.map(d=>`<div class="card"><h3>${esc(d[0])}</h3><p style="margin-top:6px">${esc(d[1])}</p></div>`).join('');
+document.getElementById('fontes').innerHTML=['brc','brc33','vent','inv','sal','tera'].map(fl).join(' · ');
 }
 
 const steps=[['Mês 1–2','O básico: lógica e um pouco de programação no Curso em Vídeo, com a IA como professora.'],['Mês 3–4','Escolher uma área (suporte, testes ou dados) e tirar o certificado dela.'],['Mês 5–6','Três trabalhos práticos no GitHub, LinkedIn atualizado e currículos enviados.'],['Em paralelo','Curso técnico ou graduação, se fizer sentido para você.'],['Depois','Primeiro emprego e crescer para programação, nuvem ou segurança.']];
