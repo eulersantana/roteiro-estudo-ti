@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roteiro de estudo em TI</title>
-<meta name="claude:search" content="Guia de estudo para quem quer entrar em TI: canais do YouTube, cursos gratuitos e certificações organizados por área de entrada, da mais fácil (suporte, QA, dados) à mais difícil (cloud, segurança). Compara curso técnico, tecnólogo e bacharelado, com opções gratuitas e formas de entrada como ENEM, SISU, ProUni e FIES. Inclui uma trilha de inteligência artificial para iniciantes, regras de uso de IA e um plano de seis meses até a primeira vaga. Visual de escada de carreira em preto, branco, cinza concreto e amarelo.">
+<meta name="claude:search" content="Guia de estudo para quem quer entrar em TI: canais do YouTube, cursos gratuitos e certificações organizados por área de entrada, da mais fácil (suporte, QA, dados) à mais difícil (cloud, segurança), mais uma trilha full stack. Compara curso técnico, tecnólogo e bacharelado, com opções gratuitas e formas de entrada como ENEM, SISU, ProUni e FIES. Inclui uma trilha de inteligência artificial para iniciantes, regras de uso de IA e um plano de seis meses até a primeira vaga. Visual de escada de carreira em preto, branco, cinza concreto e amarelo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +56,13 @@ ol.rules li::before{content:counter(r);display:block;font-size:34px;font-weight:
 .dur{height:10px;background:var(--con);margin:10px 0 4px}
 .dur i{display:block;height:100%;background:var(--ink)}
 .card dl{margin:12px 0 0}.card dt{font-size:14px;color:var(--soft);margin-top:10px}.card dd{margin:0}
+ol.track{list-style:none;padding:0;margin:20px 0 0;counter-reset:t;display:grid;gap:2px;background:var(--line);border:2px solid var(--line)}
+ol.track li{counter-increment:t;background:var(--bg);padding:16px 18px;display:grid;grid-template-columns:3.2em minmax(0,1fr) minmax(0,1.3fr);gap:6px 18px;align-items:start}
+ol.track li::before{content:counter(t);font-size:30px;font-weight:500;line-height:1}
+ol.track li:nth-child(-n+3)::before{background:var(--y);color:var(--yi);text-align:center;padding:2px 0}
+ol.track h3{margin:0}ol.track p{margin:2px 0 0;color:var(--soft);font-size:15px}
+ol.track .r{font-size:15px}ol.track .r a{margin-right:4px}
+@media(max-width:700px){ol.track li{grid-template-columns:2.4em minmax(0,1fr)}ol.track .r{grid-column:2}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:20px}
 .steps div{background:var(--bg);padding:18px}
 .steps b{display:block;font-size:26px;font-weight:500}
@@ -78,7 +85,7 @@ footer{border-top:1px solid var(--line)}
  </div>
 </header>
 <nav class="band"><div class="in scroll">
- <a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas de entrada</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#plano">Plano de 6 meses</a>
+ <a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas de entrada</a><a href="#fullstack">Trilha full stack</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#plano">Plano de 6 meses</a>
 </div></nav>
 
 <section class="band" id="base"><div class="in">
@@ -97,6 +104,17 @@ footer{border-top:1px solid var(--line)}
  <h2>Suporte, QA e dados são as portas mais abertas</h2>
  <p class="lead">Ordenadas da entrada mais fácil para a mais exigente. Escolha uma e vá fundo nela.</p>
  <div class="grid" id="areaList"></div>
+</div></section>
+
+<section class="band" id="fullstack" style="border-top:1px solid var(--line)"><div class="in">
+ <h2>Full stack se constrói em camadas, do navegador ao deploy</h2>
+ <p class="lead">Full stack é quem entrega uma aplicação inteira: tela, servidor, banco e publicação. Poucas vagas júnior pedem isso logo de cara; o normal é entrar como front-end ou back-end e ir completando as camadas. Siga as etapas na ordem e termine cada uma com um projeto no GitHub.</p>
+ <ol class="track" id="fsSteps"></ol>
+ <h3 style="margin-top:36px">Escolha uma stack e fique nela até a primeira vaga</h3>
+ <div class="grid" id="fsStacks"></div>
+ <h3 style="margin-top:36px">Trilhas completas para seguir</h3>
+ <div class="grid" id="fsTrails"></div>
+ <p class="tip">Projeto de portfólio que mostra full stack de verdade: um app com login, cadastro de dados (CRUD), banco relacional, testes, Docker e deploy num endereço público. Um bem feito vale mais que cinco tutoriais copiados.</p>
 </div></section>
 
 <section class="band con" id="formacao"><div class="in">
@@ -237,20 +255,52 @@ document.getElementById('eduList').innerHTML=edu.map(e=>`<div class="card"><h3>$
 const acc=[['ENEM','Prova nacional','A nota abre as portas do SISU, ProUni e FIES.'],['SISU','Gratuito','Vagas em universidades e institutos públicos com a nota do ENEM.'],['ProUni','Bolsa','Bolsas de 50% ou 100% em faculdades particulares, por renda familiar.'],['FIES','Financiamento','Financiamento público da mensalidade em faculdades particulares.'],['e-MEC','Consulta','Confira se a faculdade e o curso são reconhecidos pelo MEC e qual a nota.']];
 document.getElementById('accList').innerHTML=acc.map(a=>`<div class="card"><h3>${ln(a[0])}</h3><div class="meta">${esc(a[1])}</div><p style="margin-top:8px">${esc(a[2])}</p></div>`).join('');
 
+const fs=[
+ ['Front-end básico','HTML semântico, CSS (flexbox, grid, responsivo) e JavaScript moderno.',[['Curso em Vídeo','https://www.youtube.com/@CursoemVideo'],['Kevin Powell','https://www.youtube.com/@KevinPowell'],['MDN Web Docs','https://developer.mozilla.org/pt-BR/']]],
+ ['Git e GitHub','Commits, branches, pull requests. Todo projeto daqui em diante vai para o GitHub.',[['Curso em Vídeo (Git)','https://www.youtube.com/@CursoemVideo'],['Pro Git (livro gratuito)','https://git-scm.com/book/pt-br/v2']]],
+ ['Framework de front-end','React é o mais pedido nas vagas; aprenda componentes, estado e consumo de APIs.',[['Documentação do React','https://react.dev/learn'],['Rocketseat','https://www.youtube.com/@rocketseat']]],
+ ['Back-end e APIs REST','Uma linguagem de servidor, rotas, HTTP, JSON e validação. Veja as stacks abaixo.',[['Full Stack Open','https://fullstackopen.com/pt/'],['roadmap.sh back-end','https://roadmap.sh/backend']]],
+ ['Banco de dados','SQL de verdade (joins, índices) com PostgreSQL ou MySQL, e um ORM da sua stack.',[['Bóson Treinamentos','https://www.youtube.com/@bosontreinamentos'],['SQLBolt','https://sqlbolt.com']]],
+ ['Autenticação e segurança','Login, senhas com hash, JWT ou sessão, CORS e o básico do OWASP Top 10.',[['OWASP Top 10','https://owasp.org/www-project-top-ten/']]],
+ ['Testes','Testes unitários e de integração na sua stack; é o que separa júnior bom de júnior comum.',[['Júlio de Lima',yt('Júlio de Lima testes de software')]]],
+ ['Docker e deploy','Containerizar a aplicação e publicar num serviço com plano gratuito.',[['LINUXtips','https://www.youtube.com/@LINUXtips'],['Documentação do Docker','https://docs.docker.com/get-started/']]]
+];
+document.getElementById('fsSteps').innerHTML=fs.map(f=>`<li><div><h3>${esc(f[0])}</h3><p>${esc(f[1])}</p></div><div class="r">${f[2].map(r=>`<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[0])}</a>`).join(' · ')}</div></li>`).join('');
+
+const stacks=[
+ {n:'JavaScript / TypeScript',w:'React no front e Node.js no back: uma linguagem só nas duas pontas. Muitas vagas em startups.',r:[['Rocketseat','PT','Node.js, React e TypeScript'],['Matheus Battisti (Hora de Codar)','PT','Cursos full stack em JavaScript'],['The Odin Project','EN','Trilha Full Stack JavaScript completa']]},
+ {n:'Java + Spring Boot',w:'A stack mais pedida em bancos, varejo e grandes empresas no Brasil.',r:[['Michelli Brito','PT','Spring Boot do zero a APIs completas'],['DevSuperior (Nelio Alves)','PT','Java e Spring com projetos'],['Giuliana Bezerra','PT','Java, Spring e boas práticas']]},
+ {n:'Python',w:'Django ou FastAPI no back. Ótima se você também se interessa por dados e IA.',r:[['Curso em Vídeo','PT','Python do zero'],['Documentação do FastAPI','PT','Tutorial oficial traduzido'],['Asimov Academy','PT','Python para web, dados e IA']]},
+ {n:'C# / .NET',w:'Forte em empresas que usam Microsoft e Azure; bom mercado corporativo.',r:[['balta.io','PT','.NET e C# com cursos gratuitos'],['Microsoft Learn','PT/EN','Trilhas oficiais de C# e ASP.NET']]}
+];
+Object.assign(L,{
+ 'Matheus Battisti (Hora de Codar)':yt('Matheus Battisti Hora de Codar'),
+ 'Michelli Brito':yt('Michelli Brito Spring Boot'),
+ 'DevSuperior (Nelio Alves)':yt('DevSuperior Nelio Alves'),
+ 'Giuliana Bezerra':yt('Giuliana Bezerra Java Spring'),
+ 'Documentação do FastAPI':'https://fastapi.tiangolo.com/pt/',
+ 'balta.io':'https://balta.io',
+ 'Full Stack Open (Universidade de Helsinque)':'https://fullstackopen.com/pt/',
+ 'roadmap.sh full stack':'https://roadmap.sh/full-stack'
+});
+document.getElementById('fsStacks').innerHTML=stacks.map(c=>`<div class="card"><h3>${esc(c.n)}</h3><p style="margin-top:6px">${esc(c.w)}</p><ul class="res">${c.r.map(li).join('')}</ul></div>`).join('');
+const trails=[['Full Stack Open (Universidade de Helsinque)','PT/EN','Curso universitário gratuito: React, Node.js, MongoDB, testes, TypeScript e CI/CD. Tem tradução para português.'],['The Odin Project','EN','Trilhas Full Stack JavaScript ou Ruby on Rails, feitas de projetos do início ao fim.'],['freeCodeCamp','EN','Certificações gratuitas de front-end, back-end e bancos de dados.'],['roadmap.sh full stack','EN','Mapa visual do que estudar, na ordem, com links para cada tema.']];
+document.getElementById('fsTrails').innerHTML=`<div class="card"><ul class="res" style="margin:0">${trails.map(li).join('')}</ul></div>`;
+
 const steps=[['Mês 1–2','Lógica, Python e Git com o Curso em Vídeo; IA como tutora.'],['Mês 3–4','Uma área de entrada (suporte, QA ou dados) e sua certificação.'],['Mês 5–6','Três projetos no GitHub, LinkedIn em dia e candidaturas.'],['Em paralelo','Curso técnico ou graduação, se fizer sentido para você.'],['Depois','Primeira vaga e evolução para dev, cloud/DevOps ou segurança.']];
 document.getElementById('steps').innerHTML=steps.map(s=>`<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
 
 /* escada */
-const st=['Base','Suporte','QA','Dados','Front-end','Cloud/DevOps','Segurança'];
+const st=['Base','Suporte','QA','Dados','Front-end','Full stack','Cloud/DevOps','Segurança'];
 const W=720,H=440,n=st.length,sw=W/n,sh=(H-110)/n;
 let g='';
 st.forEach((s,i)=>{
  const x=i*sw,y=H-(i+1)*sh-20,h=H-20-y;
- const fill=i<3?'var(--ink)':(i<5?'#8a8a86':'var(--con)');
+ const fill=i<3?'var(--ink)':(i<6?'#8a8a86':'var(--con)');
  const tc=i<3?'var(--bg)':'var(--ink)';
  g+=`<rect x="${x}" y="${y}" width="${sw+1}" height="${h}" fill="${fill}"/>`;
  g+=`<rect x="${x}" y="${y}" width="${sw+1}" height="5" fill="var(--bg)" opacity=".35"/>`;
- g+=`<text x="${x+sw/2}" y="${H-28}" text-anchor="middle" font-size="15" font-weight="700" fill="${tc}" font-family="Hanken Grotesk,sans-serif" transform="rotate(-90 ${x+sw/2} ${H-28})" dx="0" dy="5" style="text-anchor:start">${s}</text>`;
+ g+=`<text x="${x+sw/2}" y="${H-28}" text-anchor="middle" font-size="14" font-weight="700" fill="${tc}" font-family="Hanken Grotesk,sans-serif" transform="rotate(-90 ${x+sw/2} ${H-28})" dx="0" dy="5" style="text-anchor:start">${s}</text>`;
 });
 const pts=st.map((s,i)=>`${i*sw+sw/2},${H-(i+1)*sh-20-34}`).join(' ');
 g+=`<polyline points="${pts}" fill="none" stroke="var(--y)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
