@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Roteiro de estudo em TI</title>
-<meta name="claude:search" content="Guia de estudo para quem quer entrar em TI: canais do YouTube, cursos gratuitos e certificações organizados por área de entrada, da mais fácil (suporte, QA, dados) à mais difícil (cloud, segurança), mais uma trilha full stack. Compara curso técnico, tecnólogo e bacharelado, com opções gratuitas e formas de entrada como ENEM, SISU, ProUni e FIES. Inclui uma trilha de inteligência artificial para iniciantes, regras de uso de IA e um plano de seis meses até a primeira vaga. Visual de escada de carreira em preto, branco, cinza concreto e amarelo.">
+<meta name="claude:search" content="Guia de estudo para quem quer entrar em TI: canais do YouTube, cursos gratuitos e certificações organizados por área de entrada, da mais fácil (suporte, QA, dados) à mais difícil (cloud, segurança), mais uma trilha full stack e um teste de afinidade de 10 perguntas. Compara curso técnico, tecnólogo e bacharelado, com opções gratuitas e formas de entrada como ENEM, SISU, ProUni e FIES. Inclui uma trilha de inteligência artificial para iniciantes, regras de uso de IA e um plano de seis meses até a primeira vaga. Visual de escada de carreira em preto, branco, cinza concreto e amarelo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -72,6 +72,23 @@ ol.track .r{font-size:15px}ol.track .r a{margin-right:4px}
 .fshead h2{flex:1 1 320px}
 #copyFs{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:8px 16px;background:var(--y);color:var(--yi);border:2px solid #111;cursor:pointer}
 #copyFs:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cta+.cta{margin-top:-6px}
+.quiz{background:var(--bg);border:2px solid var(--line);padding:clamp(18px,3vw,32px);margin-top:20px;max-width:860px}
+.qbar{height:8px;background:var(--con);margin:6px 0 18px}.qbar i{display:block;height:100%;background:var(--ink)}
+.quiz h3{font-size:clamp(20px,2.4vw,26px);font-weight:500;line-height:1.2;margin:0 0 16px}
+.opts{display:grid;gap:8px}
+.opts button,.qnav button,.qact a,.qact button{font:inherit;font-size:16px;text-align:left;min-height:48px;padding:10px 16px;background:var(--bg);color:var(--ink);border:2px solid var(--line);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.opts button:hover,.opts button:focus-visible,.opts button.sel{background:var(--y);color:var(--yi);border-color:#111;outline:none}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:16px;flex-wrap:wrap}
+.qnav button{min-height:44px}.qnav button:disabled{opacity:.35;cursor:default}
+.res-top{font-size:clamp(28px,4vw,44px);font-weight:500;line-height:1.05;margin:4px 0 10px}
+.rows{display:grid;gap:8px;margin:18px 0}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.row .b{height:22px;background:var(--con)}.row .b i{display:block;height:100%;background:var(--ink)}
+.row.top .b i{background:var(--y);outline:2px solid #111;outline-offset:-2px}.row.top{font-weight:700}
+.row em{font-style:normal;text-align:right}
+.qact{display:flex;gap:10px;flex-wrap:wrap}.qact a.pri{background:var(--y);color:var(--yi);border-color:#111;font-weight:700}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr) 3.4em}.row .b{grid-column:1/-1;grid-row:2}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);margin-top:20px}
 .steps div{background:var(--bg);padding:18px}
 .steps b{display:block;font-size:26px;font-weight:500}
@@ -86,6 +103,7 @@ footer{border-top:1px solid var(--line)}
   <div>
    <h1>Roteiro de estudo para entrar em TI</h1>
    <p class="lead">Comece pela base, escolha <b>uma</b> área de entrada fácil e use a IA como professora desde o primeiro dia. A escada mostra a ordem: da porta mais acessível até a que pede mais bagagem.</p>
+   <a class="cta" href="#teste"><span>Teste</span><b>Qual área combina com você?</b><small>10 perguntas rápidas, resultado em percentual por área</small></a>
    <a class="cta" href="#fullstack"><span>Novo</span><b>Trilha full stack</b><small>8 etapas do navegador ao deploy, 4 stacks e trilhas gratuitas</small></a>
    <p class="note">Lista montada de memória, sem pesquisa ao vivo. Confira se o canal ainda publica antes de investir tempo nele. Todo nome sublinhado é um link; onde eu não tinha certeza do endereço exato do canal, o link abre a busca do YouTube.</p>
   </div>
@@ -95,8 +113,14 @@ footer{border-top:1px solid var(--line)}
  </div>
 </header>
 <nav class="band"><div class="in scroll">
- <a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas de entrada</a><a href="#fullstack" class="hl">Trilha full stack</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#plano">Plano de 6 meses</a>
+ <a href="#teste" class="hl">Teste de afinidade</a><a href="#base">Base</a><a href="#carreira">Primeira vaga</a><a href="#areas">Áreas de entrada</a><a href="#fullstack" class="hl">Trilha full stack</a><a href="#formacao">Técnico e graduação</a><a href="#ia">IA para iniciantes</a><a href="#plano">Plano de 6 meses</a>
 </div></nav>
+
+<section class="band con" id="teste"><div class="in">
+ <h2>Descubra com qual área você tem mais afinidade</h2>
+ <p>Dez perguntas, sem resposta certa. Escolha a opção mais parecida com você; o resultado mostra quanto do seu perfil vai para cada área. É um ponto de partida, não um veredito.</p>
+ <div class="quiz" id="quiz" aria-live="polite"></div>
+</div></section>
 
 <section class="band" id="base"><div class="in">
  <h2>A base vem antes de qualquer área</h2>
@@ -217,15 +241,15 @@ const car=[['Lucas Montano','Mercado, salários e entrevistas'],['Attekita Dev',
 document.getElementById('carList').innerHTML=car.map(c=>`<div class="card"><h3>${ln(c[0])}</h3><p>${esc(c[1])}</p></div>`).join('');
 
 const areas=[
- {n:'Suporte / Help desk',d:1,w:'A porta mais comum: pouca experiência prévia e muitas vagas.',r:[['Bóson Treinamentos','PT','Redes, Windows e Linux'],['Diolinux','PT','Linux no dia a dia'],['Professor Messer','EN','CompTIA A+ e Network+ completos e gratuitos'],['Google IT Support','Coursera','Certificado reconhecido'],['Cisco Networking Academy','PT/EN','Cursos gratuitos de redes']],c:'CompTIA A+ · Google IT Support'},
- {n:'QA / Testes de software',d:1,w:'Muitas vagas júnior; aproveita quem tem olhar analítico.',r:[['Júlio de Lima','PT','A principal referência brasileira em testes'],['QA Ninja (Fernando Papito)','PT','Automação com Cypress e Robot Framework']],c:'CTFL (BSTQB)'},
- {n:'Análise de dados / BI',d:2,w:'Combina com quem vem de áreas de negócio.',r:[['Hashtag Treinamentos','PT','Excel, Power BI, SQL e Python'],['Leonardo Karpinski','PT','Power BI'],['Alex The Analyst','EN','Trilha completa de analista com projetos']],c:'Google Data Analytics · Microsoft PL-300'},
- {n:'Desenvolvimento web (front-end)',d:2,w:'Muita concorrência, mas é a área com mais conteúdo.',r:[['Rocketseat','PT','JavaScript e React, eventos gratuitos'],['Curso em Vídeo','PT','HTML, CSS e JavaScript'],['Kevin Powell','EN','CSS'],['Traversy Media','EN','Projetos práticos'],['Fireship','EN','Tecnologias em poucos minutos']],c:'Portfólio no GitHub vale mais que certificado'},
- {n:'Infra / Cloud / DevOps',d:3,w:'Costuma ser o segundo passo, vindo do suporte.',r:[['LINUXtips (Jeferson Fernando)','PT','Linux, Docker e Kubernetes'],['Fabricio Veronez','PT','DevOps e cloud'],['TechWorld with Nana','EN','DevOps visual'],['AWS Skill Builder','PT/EN','Cursos oficiais gratuitos da AWS'],['Microsoft Learn','PT/EN','Cursos oficiais gratuitos de Azure']],c:'AWS Cloud Practitioner · AZ-900'},
- {n:'Segurança da informação',d:4,w:'Raramente é o primeiro emprego; a entrada é como SOC nível 1, depois de suporte ou redes.',r:[['Mente Binária (Fernando Mercês)','PT','Fundamentos sólidos'],['NetworkChuck','EN','Redes e segurança'],['John Hammond','EN','Análise e desafios práticos'],['TryHackMe','EN','Laboratórios para praticar']],c:'CompTIA Security+'}
+ {n:'Suporte / Help desk',id:'area-sup',d:1,w:'A porta mais comum: pouca experiência prévia e muitas vagas.',r:[['Bóson Treinamentos','PT','Redes, Windows e Linux'],['Diolinux','PT','Linux no dia a dia'],['Professor Messer','EN','CompTIA A+ e Network+ completos e gratuitos'],['Google IT Support','Coursera','Certificado reconhecido'],['Cisco Networking Academy','PT/EN','Cursos gratuitos de redes']],c:'CompTIA A+ · Google IT Support'},
+ {n:'QA / Testes de software',id:'area-qa',d:1,w:'Muitas vagas júnior; aproveita quem tem olhar analítico.',r:[['Júlio de Lima','PT','A principal referência brasileira em testes'],['QA Ninja (Fernando Papito)','PT','Automação com Cypress e Robot Framework']],c:'CTFL (BSTQB)'},
+ {n:'Análise de dados / BI',id:'area-dad',d:2,w:'Combina com quem vem de áreas de negócio.',r:[['Hashtag Treinamentos','PT','Excel, Power BI, SQL e Python'],['Leonardo Karpinski','PT','Power BI'],['Alex The Analyst','EN','Trilha completa de analista com projetos']],c:'Google Data Analytics · Microsoft PL-300'},
+ {n:'Desenvolvimento web (front-end)',id:'area-front',d:2,w:'Muita concorrência, mas é a área com mais conteúdo.',r:[['Rocketseat','PT','JavaScript e React, eventos gratuitos'],['Curso em Vídeo','PT','HTML, CSS e JavaScript'],['Kevin Powell','EN','CSS'],['Traversy Media','EN','Projetos práticos'],['Fireship','EN','Tecnologias em poucos minutos']],c:'Portfólio no GitHub vale mais que certificado'},
+ {n:'Infra / Cloud / DevOps',id:'area-cloud',d:3,w:'Costuma ser o segundo passo, vindo do suporte.',r:[['LINUXtips (Jeferson Fernando)','PT','Linux, Docker e Kubernetes'],['Fabricio Veronez','PT','DevOps e cloud'],['TechWorld with Nana','EN','DevOps visual'],['AWS Skill Builder','PT/EN','Cursos oficiais gratuitos da AWS'],['Microsoft Learn','PT/EN','Cursos oficiais gratuitos de Azure']],c:'AWS Cloud Practitioner · AZ-900'},
+ {n:'Segurança da informação',id:'area-sec',d:4,w:'Raramente é o primeiro emprego; a entrada é como SOC nível 1, depois de suporte ou redes.',r:[['Mente Binária (Fernando Mercês)','PT','Fundamentos sólidos'],['NetworkChuck','EN','Redes e segurança'],['John Hammond','EN','Análise e desafios práticos'],['TryHackMe','EN','Laboratórios para praticar']],c:'CompTIA Security+'}
 ];
 const lbl=['','Entrada fácil','Entrada média','Segundo passo','Exige bagagem'];
-document.getElementById('areaList').innerHTML=areas.map(a=>`<div class="card"><h3>${esc(a.n)}</h3><div class="diff" aria-label="${lbl[a.d]}">${[1,2,3,4].map(i=>`<i class="${i<=a.d?'on':''}"></i>`).join('')}</div><div class="meta">${lbl[a.d]}</div><p style="margin-top:8px">${esc(a.w)}</p><ul class="res">${a.r.map(li).join('')}</ul><div class="cert">Certificação: <span>${esc(a.c)}</span></div></div>`).join('');
+document.getElementById('areaList').innerHTML=areas.map(a=>`<div class="card" id="${a.id}"><h3>${esc(a.n)}</h3><div class="diff" aria-label="${lbl[a.d]}">${[1,2,3,4].map(i=>`<i class="${i<=a.d?'on':''}"></i>`).join('')}</div><div class="meta">${lbl[a.d]}</div><p style="margin-top:8px">${esc(a.w)}</p><ul class="res">${a.r.map(li).join('')}</ul><div class="cert">Certificação: <span>${esc(a.c)}</span></div></div>`).join('');
 
 const ai=[
  {t:'Entender como a IA funciona',r:[['Sandeco (Prof. Sandeco Macedo)','PT','IA e Python do zero'],['Asimov Academy','PT','Python aplicado a IA e automação'],['Didática Tech','PT','Machine learning com didática'],['3Blue1Brown, série de redes neurais','EN','Intuição visual de como as redes aprendem'],['Andrej Karpathy, Intro to LLMs','EN','A melhor explicação sobre modelos de linguagem'],['Elements of AI','PT/EN','Curso gratuito, sem exigir programação']]},
@@ -304,6 +328,55 @@ document.getElementById('fsTrails').innerHTML=`<div class="card"><ul class="res"
   try{await navigator.clipboard.writeText(u);b.textContent='Link copiado'}catch(e){b.textContent=u}
   setTimeout(()=>{b.textContent='Copiar link da trilha'},2500);
  });
+}
+
+{
+const AR={sup:['Suporte / Help desk','#area-sup','Comece pelo Professor Messer ou Google IT Support e mire na certificação CompTIA A+.'],
+ qa:['QA / Testes','#area-qa','Assista ao Júlio de Lima e estude para a CTFL; depois aprenda automação com Cypress.'],
+ dad:['Análise de dados','#area-dad','Excel e SQL primeiro, depois Power BI com a Hashtag Treinamentos e um projeto de painel.'],
+ front:['Front-end','#area-front','HTML, CSS e JavaScript no Curso em Vídeo, depois React e um portfólio no GitHub.'],
+ back:['Back-end / Full stack','#fullstack','Siga as 8 etapas da trilha full stack e escolha uma stack para ficar até a primeira vaga.'],
+ cloud:['Cloud / DevOps','#area-cloud','Linux e redes primeiro (LINUXtips), depois AWS Cloud Practitioner ou AZ-900.'],
+ sec:['Segurança','#area-sec','Base de redes e Linux, laboratórios no TryHackMe e entrada pelo suporte ou SOC nível 1.']};
+const Q=[
+ ['Num trabalho em grupo, você normalmente…',[['Ajuda quem está com problema no computador ou no celular',{sup:2}],['Revisa tudo e encontra os erros antes de entregar',{qa:2}],['Organiza os números e monta a planilha',{dad:2}],['Cuida da apresentação e da parte visual',{front:2}]]],
+ ['O que mais te dá satisfação?',[['Ver algo bonito funcionando na tela',{front:2}],['Resolver o problema de alguém e ouvir um obrigado',{sup:2}],['Descobrir uma resposta escondida nos dados',{dad:2}],['Montar a lógica de algo que funciona por trás',{back:2}]]],
+ ['Um aplicativo trava no seu celular. Sua primeira reação é…',[['Tentar repetir o passo a passo para ver quando acontece',{qa:2}],['Reiniciar, limpar o cache e pesquisar a solução',{sup:2}],['Pensar se alguém pode estar explorando essa falha',{sec:2}],['Ficar curioso sobre qual servidor caiu e por quê',{cloud:2}]]],
+ ['Qual atividade você mais curtia na escola ou fora dela?',[['Matemática e estatística',{dad:2}],['Artes, desenho e design',{front:2}],['Lógica, enigmas e quebra-cabeças',{back:2,sec:1}],['Montar PC, mexer em hardware e configurar rede',{sup:1,cloud:2}]]],
+ ['Como você lida com rotina?',[['Gosto de processos claros e repetíveis',{qa:2,sup:1}],['Gosto de imprevistos e de apagar incêndios',{cloud:2,sec:1}],['Prefiro projetos longos em que construo algo',{back:2,front:1}],['Gosto de investigações com começo, meio e fim',{dad:2,qa:1}]]],
+ ['Qual dessas você faria num sábado por diversão?',[['Criar um site para o negócio de um amigo',{front:2,back:1}],['Montar um painel com os gastos do mês',{dad:2}],['Participar de um desafio de hacking (CTF)',{sec:2}],['Transformar um PC velho num servidor com Linux',{cloud:2,sup:1}]]],
+ ['Sobre contato com pessoas no trabalho…',[['Gosto de atender e explicar com paciência',{sup:2}],['Prefiro falar com o time, pouco com cliente',{back:1,qa:2}],['Gosto de apresentar resultados para gestores',{dad:2}],['Prefiro trabalhar concentrado, mais sozinho',{sec:1,cloud:1,back:1}]]],
+ ['Você é a pessoa que…',[['Percebe o detalhe que ninguém viu',{qa:2}],['Desconfia de link estranho e lê as permissões do app',{sec:2}],['Automatiza qualquer tarefa repetitiva',{cloud:1,back:2}],['Tem opinião sobre fonte e cor de qualquer site',{front:2}]]],
+ ['Em quanto tempo você quer o primeiro emprego?',[['O quanto antes, preciso trabalhar',{sup:2,qa:1}],['Uns seis meses de estudo',{dad:1,front:1,qa:1}],['Até um ano, quero algo mais técnico',{back:1,cloud:1}],['Sem pressa, topo um caminho mais longo',{sec:2,back:1}]]],
+ ['Qual frase combina mais com você?',[['Quero que as coisas funcionem para todo mundo',{sup:1,cloud:2}],['Quero construir produtos que as pessoas usam',{front:1,back:2}],['Quero tomar decisões com base em evidências',{dad:2}],['Quero proteger pessoas e sistemas',{sec:2,qa:1}]]]
+];
+const box=document.getElementById('quiz');const KEY='rti-quiz-v1';
+let ans=[],cur=0;
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&Array.isArray(v.a)){ans=v.a.slice(0,Q.length);cur=Math.min(v.c|0,Q.length)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({a:ans,c:cur}))}catch(e){}};
+const render=()=>{
+ if(cur>=Q.length&&ans.filter(x=>x!=null).length===Q.length)return result();
+ if(cur>=Q.length)cur=0;
+ const [q,o]=Q[cur];
+ box.innerHTML=`<div class="meta">Pergunta ${cur+1} de ${Q.length}</div><div class="qbar"><i style="width:${cur/Q.length*100}%"></i></div><h3>${esc(q)}</h3><div class="opts">${o.map((x,i)=>`<button type="button" data-i="${i}" class="${ans[cur]===i?'sel':''}">${esc(x[0])}</button>`).join('')}</div><div class="qnav"><button type="button" id="qBack" ${cur?'':'disabled'}>Voltar</button>${ans[cur]!=null?'<button type="button" id="qNext">Avançar</button>':''}</div>`;
+};
+const result=()=>{
+ const sc={};Object.keys(AR).forEach(k=>sc[k]=0);
+ ans.forEach((a,i)=>{const p=Q[i][1][a][1];for(const k in p)sc[k]+=p[k]});
+ const tot=Object.values(sc).reduce((a,b)=>a+b,0)||1;
+ let pc=Object.keys(sc).map(k=>[k,Math.round(sc[k]/tot*100)]).sort((a,b)=>b[1]-a[1]);
+ const diff=100-pc.reduce((a,b)=>a+b[1],0);pc[0][1]+=diff;
+ const top=pc[0][0],sec=pc[1][0],mx=pc[0][1]||1;
+ box.innerHTML=`<div class="meta">Seu resultado</div><div class="res-top">${esc(AR[top][0])}: ${pc[0][1]}%</div><p>${esc(AR[top][2])} Em segundo lugar vem <b>${esc(AR[sec][0])}</b> (${pc[1][1]}%), que pode ser um bom plano B ou o seu próximo passo.</p><div class="rows">${pc.map((x,i)=>`<div class="row ${i?'':'top'}"><span>${esc(AR[x[0]][0])}</span><div class="b"><i style="width:${x[1]/mx*100}%"></i></div><em>${x[1]}%</em></div>`).join('')}</div><div class="qact"><a class="pri" href="${AR[top][1]}">Ver a trilha de ${esc(AR[top][0])}</a><a href="${AR[sec][1]}">Ver ${esc(AR[sec][0])}</a><button type="button" id="qRedo">Refazer o teste</button></div><p class="note" style="margin-top:14px">Seja qual for a área, a trilha de IA e a base de lógica e Git valem para todas.</p>`;
+};
+box.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.i!=null){ans[cur]=+b.dataset.i;cur++;save();render();box.scrollIntoView({block:'nearest'})}
+ else if(b.id==='qBack'&&cur>0){cur--;save();render()}
+ else if(b.id==='qNext'){cur++;save();render()}
+ else if(b.id==='qRedo'){ans=[];cur=0;save();render()}
+});
+render();
 }
 
 const steps=[['Mês 1–2','Lógica, Python e Git com o Curso em Vídeo; IA como tutora.'],['Mês 3–4','Uma área de entrada (suporte, QA ou dados) e sua certificação.'],['Mês 5–6','Três projetos no GitHub, LinkedIn em dia e candidaturas.'],['Em paralelo','Curso técnico ou graduação, se fizer sentido para você.'],['Depois','Primeira vaga e evolução para dev, cloud/DevOps ou segurança.']];
